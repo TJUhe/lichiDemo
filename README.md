@@ -1,12 +1,12 @@
-# SolidWorks 三维铜排自动生成 V2
-
-![原始题目](01_Requirement/original_requirement.jpg)
+# SolidWorks 三维铜排自动生成
 
 本仓库给出一套可复现的 SolidWorks 2024 功能验证原型：输入两端元器件的局部连接点、引出方向、宽面法向和装配变换，路径规划核心自动生成满足直段、弯曲半径和净距约束的三维正交路线，SolidWorks 适配层再生成可编辑的矩形单实体铜排。
 
-![V2 最终等轴测成果](03_Evidence/V2/final_iso.png)
+![最终等轴测成果](03_Evidence/Final/final_iso.png)
 
 图中左上为混合弯，中上为真实障碍绕行，左下为平弯，中下为立弯，右下为任意旋转安装坐标系中的混合弯。深灰色零件表示两端元器件，红色零件表示障碍，铜色实体为程序生成的铜排。
+
+[`03_Evidence/Final/VALIDATION_IMAGES.md`](03_Evidence/Final/VALIDATION_IMAGES.md) 提供 20 张带证据面板的分项视图。基础 CAD 画面由运行中的 SolidWorks 直接导出，指标由脚本从 `acceptance_report.json` 确定性叠加；流程不使用生成式图片模型。
 
 ## 验收结论
 
@@ -24,7 +24,7 @@
 - 异路径复开：完整模型包复制到随机临时目录后，缺失引用 0、包外引用 0、重建和保存成功
 - 自动验收：14/14 项通过
 
-机器可读原始结果见 [`03_Evidence/V2/acceptance_report.json`](03_Evidence/V2/acceptance_report.json)。
+机器可读原始结果见 [`03_Evidence/Final/acceptance_report.json`](03_Evidence/Final/acceptance_report.json)。
 
 ## 交付索引
 
@@ -35,22 +35,23 @@
 | `00_Readme/ARCHITECTURE.md` | 模块、算法、验收门禁和工程取舍 |
 | `00_Readme/EXPLANATION_TO_CLIENT.md` | 可直接对面试官说明的文字和问答 |
 | `00_Readme/SOURCE_NOTICE.md` | 独立实现、依赖和分发边界 |
-| `01_Requirement/` | 用户提供的原始问题图片 |
-| `02_Model/V2_Portable_Package/` | V2 装配体、零件、STEP、路线 JSON 和原始报告 |
-| `03_Evidence/V2/` | V2 等轴测 PNG 和验收报告副本 |
+| `02_Model/STEP/` | 集中整理的 5 个铜排 STEP 模型，与验证图同名前缀对应 |
+| `02_Model/Portable_Package/` | 可编辑 SolidWorks 装配体、零件、路线 JSON 和原始报告 |
+| `03_Evidence/Final/VALIDATION_IMAGES.md` | 需求证据矩阵、20 张分项验证图和联系表索引 |
+| `03_Evidence/Final/` | 装配总览、验证联系表、20 张分项证据面板、图像清单和验收报告 |
 | `src/BusbarAutomation.Core/` | 不依赖 SolidWorks 的路径规划核心 |
 | `src/BusbarAutomation.SelfTest/` | 12 个确定性回归测试 |
 | `src/BusbarAutomation.SolidWorks/` | SolidWorks COM 适配和完整演示生成器 |
 | `scripts/` | 一键构建、自测和 SolidWorks 实跑脚本 |
 
-仓库保留了 V1 模型和证据用于版本追溯；正式提交给面试方的 ZIP 只包含 V2，避免新旧结果混淆。
+仓库中的历史基线文件仅用于版本追溯；正式提交给面试方的 ZIP 只包含当前成果，避免新旧结果混淆。
 
 ## 三分钟查看
 
 1. 完整解压交付 ZIP，不要单独移动模型文件。
-2. 使用 SolidWorks 2024 SP5 或更新版本打开 `02_Model/V2_Portable_Package/Busbar_Automation_V2.SLDASM`。
-3. 阅读 `00_Readme/RESULTS.md`，按原图要求逐条核对。
-4. 打开 `03_Evidence/V2/acceptance_report.json`，确认 `status` 为 `PASS`、14 项检查均通过、最终干涉为 0。
+2. 使用 SolidWorks 2024 SP5 或更新版本打开 `02_Model/Portable_Package/Busbar_Automation.SLDASM`。
+3. 阅读 `03_Evidence/Final/VALIDATION_IMAGES.md`，逐项查看 20 张需求验证图。
+4. 打开 `03_Evidence/Final/acceptance_report.json`，确认 `status` 为 `PASS`、14 项检查均通过、最终干涉为 0。
 
 ## 重新运行
 

@@ -39,6 +39,9 @@ namespace BusbarAutomation.SolidWorks
                     case "documents":
                         options.EnsureOnly();
                         break;
+                    case "close-documents-under":
+                        options.EnsureOnly("directory", "discard-unsaved");
+                        break;
                     case "create":
                         options.EnsureOnly("input", "output", "step", "preview", "template", "overwrite");
                         break;
@@ -49,6 +52,9 @@ namespace BusbarAutomation.SolidWorks
                             "assembly-template",
                             "overwrite",
                             "discard-open-target-changes");
+                        break;
+                    case "capture-validation-images":
+                        options.EnsureOnly("assembly", "output-dir", "overwrite");
                         break;
                     default:
                         throw new CommandLineException("Unknown command: " + args[0]);
@@ -119,6 +125,20 @@ namespace BusbarAutomation.SolidWorks
                         return 0;
                     }
 
+                    if (command == "close-documents-under")
+                    {
+                        var directory = options.RequirePath("directory");
+                        var discardUnsaved = options.HasFlag("discard-unsaved");
+                        var closedCount = CloseDocumentsUnder(
+                            connection.Application,
+                            directory,
+                            discardUnsaved);
+                        Console.WriteLine("status=closed");
+                        Console.WriteLine("directory=" + directory);
+                        Console.WriteLine("closedDocumentCount=" + closedCount.ToString(CultureInfo.InvariantCulture));
+                        return 0;
+                    }
+
                     if (command == "create-demo-assembly")
                     {
                         var outputDirectory = options.RequirePath("output-dir");
@@ -146,6 +166,30 @@ namespace BusbarAutomation.SolidWorks
                         Console.WriteLine("busbarCount=" + assemblyResult.Busbars.Count.ToString(CultureInfo.InvariantCulture));
                         Console.WriteLine("componentCount=" + assemblyResult.ComponentCount.ToString(CultureInfo.InvariantCulture));
                         Console.WriteLine("finalInterferenceCount=" + assemblyResult.FinalInterferenceCount.ToString(CultureInfo.InvariantCulture));
+                        return 0;
+                    }
+
+                    if (command == "capture-validation-images")
+                    {
+                        var assemblyPath = options.RequirePath("assembly");
+                        var outputDirectory = options.RequirePath("output-dir");
+                        var overwriteCapture = options.HasFlag("overwrite");
+                        var captureResult = new SolidWorksValidationImageCapture(connection).Capture(
+                            assemblyPath,
+                            outputDirectory,
+                            overwriteCapture);
+                        Console.WriteLine("status=captured");
+                        Console.WriteLine("solidworksRevision=" + connection.Revision);
+                        Console.WriteLine("solidworksProcessId=" + connection.ProcessId.ToString(CultureInfo.InvariantCulture));
+                        Console.WriteLine("assembly=" + captureResult.AssemblyPath);
+                        Console.WriteLine("outputDirectory=" + captureResult.OutputDirectory);
+                        Console.WriteLine("imageCount=" + captureResult.ImagePaths.Count.ToString(CultureInfo.InvariantCulture));
+                        for (var index = 0; index < captureResult.ImagePaths.Count; index++)
+                        {
+                            Console.WriteLine(
+                                "image[" + index.ToString(CultureInfo.InvariantCulture) + "]="
+                                + captureResult.ImagePaths[index]);
+                        }
                         return 0;
                     }
 
@@ -262,6 +306,65 @@ namespace BusbarAutomation.SolidWorks
             }
         }
 
+        private static int CloseDocumentsUnder(
+            SldWorks application,
+            string directory,
+            bool discardUnsaved)
+        {
+            var root = Path.GetFullPath(directory)
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                + Path.DirectorySeparatorChar;
+            var initialTargets = Enumerate(application.GetDocuments())
+                .OfType<ModelDoc2>()
+                .Where(document => IsWithinDirectory(root, document.GetPathName()))
+                .ToArray();
+            var dirtyTargets = initialTargets
+                .Where(document => document.GetSaveFlag())
+                .Select(document => document.GetPathName())
+                .ToArray();
+            if (dirtyTargets.Length > 0 && !discardUnsaved)
+            {
+                throw new CommandLineException(
+                    "Refusing to close documents with unsaved changes: "
+                    + string.Join("; ", dirtyTargets)
+                    + ". Pass --discard-unsaved only when those changes may be discarded.");
+            }
+
+            var maximumAttempts = Math.Max(3, (initialTargets.Length * 3) + 3);
+            for (var pass = 0; pass < maximumAttempts; pass++)
+            {
+                var target = Enumerate(application.GetDocuments())
+                    .OfType<ModelDoc2>()
+                    .Where(document => IsWithinDirectory(root, document.GetPathName()))
+                    .OrderBy(document =>
+                        string.Equals(Path.GetExtension(document.GetPathName()), ".sldasm", StringComparison.OrdinalIgnoreCase)
+                            ? 0
+                            : 1)
+                    .FirstOrDefault();
+                if (target == null)
+                {
+                    return initialTargets.Length;
+                }
+
+                application.CloseDoc(Path.GetFileName(target.GetPathName()));
+            }
+
+            throw new InvalidOperationException(
+                "SolidWorks did not close every document under " + root
+                + " after " + maximumAttempts.ToString(CultureInfo.InvariantCulture) + " attempts.");
+        }
+
+        private static bool IsWithinDirectory(string rootWithSeparator, string path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return false;
+            }
+
+            var candidate = Path.GetFullPath(path);
+            return candidate.StartsWith(rootWithSeparator, StringComparison.OrdinalIgnoreCase);
+        }
+
         private static IEnumerable<object> Enumerate(object value)
         {
             if (value is IEnumerable sequence)
@@ -352,12 +455,16 @@ namespace BusbarAutomation.SolidWorks
             Console.WriteLine("Connect to the running SolidWorks 2024 process:");
             Console.WriteLine("  BusbarAutomation.SolidWorks.exe probe");
             Console.WriteLine("  BusbarAutomation.SolidWorks.exe documents");
+            Console.WriteLine("  BusbarAutomation.SolidWorks.exe close-documents-under --directory path [--discard-unsaved]");
             Console.WriteLine();
             Console.WriteLine("Create a swept rectangular busbar:");
             Console.WriteLine("  BusbarAutomation.SolidWorks.exe create --input path.json --output Busbar.SLDPRT [--step Busbar.step] [--preview Busbar.bmp] [--template part.prtdot] [--overwrite]");
             Console.WriteLine();
-            Console.WriteLine("Create the complete four-route SolidWorks acceptance assembly:");
+            Console.WriteLine("Create the complete five-route SolidWorks acceptance assembly:");
             Console.WriteLine("  BusbarAutomation.SolidWorks.exe create-demo-assembly --output-dir demo [--part-template part.prtdot] [--assembly-template assembly.asmdot] [--overwrite] [--discard-open-target-changes]");
+            Console.WriteLine();
+            Console.WriteLine("Capture 20 isolated validation views from an existing demo assembly:");
+            Console.WriteLine("  BusbarAutomation.SolidWorks.exe capture-validation-images --assembly Busbar_Automation.SLDASM --output-dir validation-bmp [--overwrite]");
             Console.WriteLine();
             Console.WriteLine("Plan a reproducible Core demo without starting SolidWorks:");
             Console.WriteLine("  BusbarAutomation.SolidWorks.exe plan-demo --scenario horizontal|vertical|mixed|obstacle|arbitrary --output path.json [--overwrite]");
@@ -396,7 +503,8 @@ namespace BusbarAutomation.SolidWorks
 
                 var key = token.Substring(2);
                 if (string.Equals(key, "overwrite", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(key, "discard-open-target-changes", StringComparison.OrdinalIgnoreCase))
+                    || string.Equals(key, "discard-open-target-changes", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(key, "discard-unsaved", StringComparison.OrdinalIgnoreCase))
                 {
                     flags.Add(key);
                     continue;

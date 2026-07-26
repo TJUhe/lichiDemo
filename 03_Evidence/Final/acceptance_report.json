@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.2",
-  "generatedAtUtc": "2026-07-26T14:09:48.0528242Z",
+  "generatedAtUtc": "2026-07-26T16:24:43.8164133Z",
   "status": "PASS",
   "solidWorks": {
     "revision": "32.5.0",
@@ -8,8 +8,8 @@
     "attachedToPreExistingProcess": true
   },
   "outputs": {
-    "assembly": "Busbar_Automation_V2.SLDASM",
-    "preview": "Busbar_Automation_V2_Isometric.bmp",
+    "assembly": "Busbar_Automation.SLDASM",
+    "preview": "Busbar_Automation_Isometric.bmp",
     "terminalPart": "Terminal_Component.SLDPRT",
     "obstaclePart": "Blocking_Component.SLDPRT",
     "resolvedComponentCount": 16,
@@ -174,8 +174,8 @@
       "step": "Busbar_02_Vertical.step",
       "solidBodyCount": 1,
       "expectedVolumeMm3": 41324.004214701956,
-      "actualVolumeMm3": 41324.00421470198,
-      "volumeErrorPercent": 4.919366145759606E-14,
+      "actualVolumeMm3": 41324.00421470196,
+      "volumeErrorPercent": 1.639788715253202E-14,
       "maximumEndpointPositionErrorMm": 2.7755575615628914E-14,
       "maximumEndpointDirectionErrorDegrees": 0
     },
@@ -246,8 +246,8 @@
       "step": "Busbar_03_Mixed.step",
       "solidBodyCount": 1,
       "expectedVolumeMm3": 54843.251542144346,
-      "actualVolumeMm3": 54827.36435151844,
-      "volumeErrorPercent": 0.028968360152206073,
+      "actualVolumeMm3": 54827.36435151843,
+      "volumeErrorPercent": 0.028968360152218427,
       "maximumEndpointPositionErrorMm": 3.3306690738754696E-13,
       "maximumEndpointDirectionErrorDegrees": 0
     },
@@ -404,8 +404,8 @@
       "step": "Busbar_05_Arbitrary_Frame.step",
       "solidBodyCount": 1,
       "expectedVolumeMm3": 54843.25154214437,
-      "actualVolumeMm3": 54826.96381894586,
-      "volumeErrorPercent": 0.02969868259177849,
+      "actualVolumeMm3": 54826.963818945864,
+      "volumeErrorPercent": 0.029698682591766137,
       "maximumEndpointPositionErrorMm": 5.594315114139762E-14,
       "maximumEndpointDirectionErrorDegrees": 8.537736462515939E-07
     }

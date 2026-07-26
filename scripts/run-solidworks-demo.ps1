@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutputDirectory = 'work\final_v2',
+    [string]$OutputDirectory = 'work\final',
     [switch]$Overwrite,
     [switch]$DiscardOpenTargetChanges
 )

@@ -1,0 +1,115 @@
+{
+  "page": {
+    "record": "结果验证记录",
+    "conclusion": "结论：",
+    "pass": "通过",
+    "fail": "未通过",
+    "actualCapture": "SolidWorks 实际截图（场景隔离）",
+    "routeGeometry": "路径几何",
+    "measuredQuality": "实测质量",
+    "assemblyAcceptance": "装配验收",
+    "viewCheck": "本视图核对",
+    "designNote": "设计说明",
+    "traceability": "溯源信息",
+    "requirementPrefix": "需求对应：",
+    "contactSheetTitle": "SolidWorks 结果验证联系表（20 个已核对视图）"
+  },
+  "source": {
+    "description": "SolidWorks 实际截图 + acceptance_report.json 确定性叠加",
+    "rawCapture": "SolidWorks 实际场景隔离截图"
+  },
+  "metrics": {
+    "classification": "分类",
+    "path": "路径",
+    "bends": "弯曲",
+    "bendSequence": "逐弯半径",
+    "solidBodies": "实体数量",
+    "volumeError": "体积误差",
+    "endpointPosition": "端点位置",
+    "endpointDirection": "端点方向",
+    "resolvedComponents": "组件解析",
+    "finalInterference": "最终干涉",
+    "missingOutside": "缺失/包外引用",
+    "relocatedReopen": "迁移复开",
+    "points": "点",
+    "segments": "段",
+    "count": "处",
+    "finalState": "最终状态",
+    "rawCheck": "原图抽检",
+    "reportSchema": "报告结构",
+    "checks": "验收",
+    "routes": "路线"
+  },
+  "classifications": {
+    "Horizontal": "平弯（宽面内）",
+    "Vertical": "立弯（厚度方向）",
+    "Mixed": "平弯和立弯组合"
+  },
+  "bendKinds": {
+    "Horizontal": "平弯",
+    "Vertical": "立弯"
+  },
+  "scenarios": [
+    {
+      "key": "horizontal",
+      "title": "平弯路径",
+      "contactLabel": "平弯",
+      "requirement": "在两个端口之间自动生成平弯铜排",
+      "note": "内弯半径 R8 加上 30 mm 宽度的一半，得到中心线半径 R23。"
+    },
+    {
+      "key": "vertical",
+      "title": "立弯与装配变换",
+      "contactLabel": "立弯",
+      "requirement": "生成立弯，并正确应用装配定位关系",
+      "note": "内弯半径 R8 加上 5 mm 厚度的一半，得到中心线半径 R10.5；装配案例另有绕 Z 轴 12 度旋转。"
+    },
+    {
+      "key": "mixed",
+      "title": "平弯和立弯组合",
+      "contactLabel": "混合弯",
+      "requirement": "在同一条路径中组合平弯和立弯",
+      "note": "一条连续三维中心线组合平弯 R23 和立弯 R10.5，并生成单一扫掠实体。"
+    },
+    {
+      "key": "obstacle",
+      "title": "障碍感知绕行",
+      "contactLabel": "绕障",
+      "requirement": "遵守工艺约束，并自动绕开阻挡件",
+      "note": "规划计入 10 mm 净距和截面包络。碰撞探针检出 2 处，最终装配干涉为 0。"
+    },
+    {
+      "key": "arbitrary",
+      "title": "旋转安装坐标系",
+      "contactLabel": "旋转坐标系",
+      "requirement": "在非全局安装坐标系中完成端口间路由",
+      "note": "端口方向不与全局轴对齐；在旋转的局部正交坐标系中仍可生成平弯和立弯组合。"
+    }
+  ],
+  "views": [
+    {
+      "name": "Isometric",
+      "label": "等轴测",
+      "contactLabel": "等轴测",
+      "check": "核对完整三维路径、两端端子以及各弯曲之间的连续关系。"
+    },
+    {
+      "name": "Front",
+      "label": "前视",
+      "contactLabel": "前视",
+      "check": "核对主要投影轮廓、弯曲走向以及计划端口的对接关系。"
+    },
+    {
+      "name": "Top",
+      "label": "俯视",
+      "contactLabel": "俯视",
+      "check": "核对平面占用范围、绕障轨迹以及组件之间的相对位置。"
+    },
+    {
+      "name": "Right",
+      "label": "右视",
+      "contactLabel": "右视",
+      "check": "核对厚度方向高度变化、立弯轮廓以及端面关系。"
+    }
+  ]
+}

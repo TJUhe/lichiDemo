@@ -1,68 +1,47 @@
-# SolidWorks adapter
+# SolidWorks 适配器
 
-This project is a .NET 9 Windows, x64 command-line adapter for
-SolidWorks 2024. It connects to an already running SolidWorks process, creates
-a single-body rectangular sweep from an orthogonal 3D centerline, saves an
-editable `.SLDPRT`, and can export the active part as STEP.
+本项目是面向 SolidWorks 2024 的 .NET 9 Windows x64 命令行适配器。程序连接已经启动的 SolidWorks，根据三维正交中心线生成矩形截面的单实体扫掠，保存可编辑的 `.SLDPRT`，并可导出 STEP。
 
-The `plan` and `plan-demo` commands call `BusbarAutomation.Core` directly. They resolve
-component-port frames, routing constraints, and obstacles into a JSON request
-that the same executable consumes with `create`. Each corner carries its own
-centerline radius: flat/horizontal bends use `inside radius + width / 2`, and
-edge/vertical bends use `inside radius + thickness / 2`.
+`plan` 和 `plan-demo` 直接调用 `BusbarAutomation.Core`，把端口坐标、装配变换、工艺约束和障碍物转换为建模 JSON，再由同一程序的 `create` 命令建模。每个弯角独立计算中心线半径：平弯采用 `内弯半径 + 宽度 / 2`，立弯采用 `内弯半径 + 厚度 / 2`。
 
-The implementation uses only the installed SolidWorks interop assemblies. A
-local build copies them into the ignored `bin` directory so the CLI can run;
-the DLLs are not tracked or redistributed by this repository.
+项目只引用本机已安装的 SolidWorks Interop 程序集。构建时相关 DLL 会复制到已忽略的 `bin` 目录，不纳入仓库，也不随交付包分发。
 
-## Build
+## 构建
 
-Run from PowerShell with the .NET 9 SDK:
+在安装 .NET 9 SDK 的 PowerShell 中执行：
 
 ```powershell
 dotnet build .\src\BusbarAutomation.SolidWorks\BusbarAutomation.SolidWorks.csproj -c Release
 ```
 
-The project reads the SolidWorks 2024 install folder from the registry. For a
-non-standard registration, pass the directory explicitly:
+项目默认从注册表读取 SolidWorks 2024 安装目录。非标准安装可显式指定：
 
 ```powershell
 dotnet build .\src\BusbarAutomation.SolidWorks\BusbarAutomation.SolidWorks.csproj -c Release `
   -p:SolidWorksInstallDir="D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS"
 ```
 
-## Run
+## 运行
 
-Start SolidWorks 2024 and wait for its main window. Then verify the COM link:
+先启动 SolidWorks 2024，等待主窗口完成加载，再检查 COM 连接和当前文档：
 
 ```powershell
 .\src\BusbarAutomation.SolidWorks\bin\Release\net9.0-windows\BusbarAutomation.SolidWorks.exe probe
 .\src\BusbarAutomation.SolidWorks\bin\Release\net9.0-windows\BusbarAutomation.SolidWorks.exe documents
 ```
 
-Generate the complete acceptance assembly in one command. It creates five
-routes, ten terminal-component instances, one real obstacle component, STEP
-exports, an isometric preview, and a JSON acceptance report. The report proves
-the interference detector with a temporary collision before checking the final
-assembly has zero interferences. It also copies the package to a randomized
-temporary path and reopens it there to audit portability:
+以下命令一次生成完整验收装配：5 条铜排、10 个端子实例、1 个实际障碍组件、STEP、等轴测预览和 JSON 验收报告。程序会先布置一次故意碰撞，确认干涉检测链路有效；恢复最终位置后再检查干涉为 0。随后把模型包复制到随机临时路径复开，检查外部引用和便携性。
 
 ```powershell
 .\src\BusbarAutomation.SolidWorks\bin\Release\net9.0-windows\BusbarAutomation.SolidWorks.exe create-demo-assembly `
-  --output-dir .\work\final_v2
+  --output-dir .\work\final
 ```
 
-When repeating an overwrite while generated target documents are still open,
-the adapter protects unsaved changes by default. Only after confirming those
-changes may be discarded, add both `--overwrite` and
-`--discard-open-target-changes`.
+重复覆盖时，如果同名目标文档仍在 SolidWorks 中打开，程序默认保护未保存修改。只有确认这些修改可以丢弃时，才同时增加 `--overwrite` 和 `--discard-open-target-changes`。
 
-For arbitrary components, edit `samples/planning-request.json`. The additional
-`samples/planning-request-arbitrary-frame.json` proves a routing frame rotated
-about multiple global axes. Each file describes both ports in component-local
-coordinates, each component's rigid assembly
-transform, the section, process rules, optional AABB obstacles, and an optional
-routing envelope. Plan and validate it without opening SolidWorks:
+自定义元器件可从 `samples/planning-request.json` 开始修改。`samples/planning-request-arbitrary-frame.json` 是多轴旋转安装坐标系示例。输入文件包括两端端口的组件局部坐标、各组件的刚性装配变换、铜排截面、工艺规则、可选 AABB 障碍和可选路由包络。
+
+规划和校验不需要启动 SolidWorks：
 
 ```powershell
 .\src\BusbarAutomation.SolidWorks\bin\Release\net9.0-windows\BusbarAutomation.SolidWorks.exe plan `
@@ -74,8 +53,7 @@ routing envelope. Plan and validate it without opening SolidWorks:
   --input .\work\planned-route.json
 ```
 
-Plan a mixed-bend route with Core, validate it without SolidWorks, and then
-create the part and STEP file:
+也可以先生成一个混合弯演示路线，再创建零件和 STEP：
 
 ```powershell
 .\src\BusbarAutomation.SolidWorks\bin\Release\net9.0-windows\BusbarAutomation.SolidWorks.exe plan-demo `
@@ -94,52 +72,22 @@ create the part and STEP file:
   --overwrite
 ```
 
-The generated part or final assembly remains open in SolidWorks for inspection.
+生成后的零件或装配体会保留在 SolidWorks 中，便于直接检查。`plan-demo` 支持 `horizontal`、`vertical`、`mixed`、`obstacle` 和 `arbitrary`。其中 `arbitrary` 用于验证不与全局 X/Y/Z 对齐的公共正交路由坐标系。
 
-Valid `plan-demo` scenarios are `horizontal`, `vertical`, `mixed`, `obstacle`,
-and `arbitrary`. The last scenario proves a common orthogonal routing frame
-that is not aligned with global X/Y/Z. Planning and validation are offline;
-only `probe`, `documents`, `create`, and `create-demo-assembly` require a
-running SolidWorks process.
+`plan`、`plan-demo` 和 `validate` 可离线运行；`probe`、`documents`、`create`、`create-demo-assembly` 和 `capture-validation-images` 需要已启动的 SolidWorks。
 
-Generation fails unless SolidWorks reports exactly one solid body and its
-measured volume is within 0.5% of `width × thickness × rounded path length`.
-The adapter also measures the generated planar endpoint faces and requires
-their port-position error and tangent-direction error to stay within 0.01 mm
-and 0.01 degrees respectively.
+建模完成后，程序要求 SolidWorks 恰好返回 1 个实体，并校验实测体积与 `宽度 x 厚度 x 圆角后中心线长度` 的误差不超过 0.5%。端面位置误差和端面切向误差门限分别为 0.01 mm 和 0.01 度。
 
-## Input contract
+## 输入约定
 
-The high-level planning contract is demonstrated by
-`samples/planning-request.json`. `assemblyTransform.rowMajor` contains a 4x4
-matrix in the Core library's column-vector convention: rotation in the upper
-left 3x3, translation in the fourth column, and a final row of `0, 0, 0, 1`.
-Positions and translations are millimetres; direction and normal vectors are
-dimensionless.
+完整规划输入见 `samples/planning-request.json`。`assemblyTransform.rowMajor` 使用 Core 的列向量约定：左上角 3 x 3 为旋转矩阵，第 4 列为平移，最后一行为 `0, 0, 0, 1`。位置、平移和尺寸单位均为毫米，方向与法向为无量纲单位向量。
 
-All JSON coordinates and dimensions are millimetres. `widthMm` and
-`thicknessMm` default to `30` and `5`; `centerlineRadiusMm` defaults to `20`.
-Legacy hand-written JSON can continue to use that single uniform radius.
-Core-generated JSON instead supplies `bendCenterlineRadiiMm`, with exactly one
-entry for every retained corner; this array takes precedence over the uniform
-radius. `startWideFaceNormal` is an optional `{ "x", "y", "z" }` unit direction
-perpendicular to the first segment. Core-generated requests always include it,
-and the builder uses it as the initial rectangular profile's wide-face normal.
-Legacy JSON without this member retains the previous automatic orientation.
+`widthMm` 和 `thicknessMm` 默认值为 30 和 5；`centerlineRadiusMm` 默认值为 20。旧格式 JSON 可以继续使用统一半径。Core 新生成的 JSON 会提供 `bendCenterlineRadiiMm`，数组长度与保留弯角数一致，并优先于统一半径。
 
-Every retained corner must be a 90-degree turn in one common orthogonal routing
-frame, but that frame may be arbitrarily rotated relative to global X/Y/Z. Each
-segment must have enough straight length for adjacent fillets. Collinear
-forward points are collapsed; duplicate points and 180-degree reversals fail
-with an explicit error.
+`startWideFaceNormal` 是可选的单位向量，必须与首段垂直，用来确定起始矩形截面的宽面方向。Core 生成的请求会始终提供该字段；旧格式缺失时沿用自动定向。
 
-`centerlineRadiusMm` is the fillet radius of the sweep path, not the inside bend
-radius of a sheet-metal bend. The result is a true solid sweep with editable 3D
-profile/path sketches, not a native sheet-metal feature or flat pattern.
+所有保留弯角都必须属于同一个公共正交路由坐标系中的 90 度转向，但该坐标系可相对全局 X/Y/Z 任意旋转。每段直线必须有足够长度容纳相邻圆弧。程序会合并同向共线点，并明确拒绝重复点和 180 度回折。
 
-The adapter fixes the initial profile orientation from `startWideFaceNormal`
-and uses SolidWorks `FollowPath` transport through subsequent 3D arcs. The
-current build does not independently measure and gate the terminal wide-face
-rotation within the endpoint plane after a mixed bend. That orientation is not
-currently acceptance-gated; doing so would require an assembly-level terminal
-frame reference and measurement.
+`centerlineRadiusMm` 表示扫掠路径的中心线圆角半径，不是钣金内弯半径。输出为包含可编辑三维路径草图和截面草图的真实实体扫掠，不是原生钣金特征，也不提供 `Flat-Pattern`。
+
+适配器按 `startWideFaceNormal` 固定起始截面方向，后续三维圆弧由 SolidWorks `FollowPath` 搬运截面。当前验收已测量末端位置和路线切向，但尚未独立测量混合弯后宽面在端面内的旋转姿态；生产插件需要增加端子坐标框架并单独设置该门禁。

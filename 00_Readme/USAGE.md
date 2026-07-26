@@ -2,19 +2,19 @@
 
 ## 一、直接查看最终成果
 
-1. 将交付 ZIP 完整解压到较短的本地路径，例如 `D:\BusbarAutomationV2`。
-2. 保持 `02_Model/V2_Portable_Package/` 内文件的相对位置不变。
-3. 使用 SolidWorks 2024 SP5 或更新版本打开 `02_Model/V2_Portable_Package/Busbar_Automation_V2.SLDASM`。
+1. 将交付 ZIP 完整解压到较短的本地路径，例如 `D:\BusbarAutomation`。
+2. 保持 `02_Model/Portable_Package/` 内文件的相对位置不变。
+3. 使用 SolidWorks 2024 SP5 或更新版本打开 `02_Model/Portable_Package/Busbar_Automation.SLDASM`。
 4. 执行“重建”和“缩放到适合”，切换到等轴测视图。
 5. 装配树应解析 16 个组件实例：5 个铜排、10 个端子实例和 1 个障碍实例。
 
-无需运行代码也可以查看模型。没有 SolidWorks 时，可用任意 STEP 查看器打开同目录下 5 个 `.step` 文件，但 STEP 不包含完整装配关系和验收报告。
+无需运行代码也可以查看模型。没有 SolidWorks 时，可用任意 STEP 查看器打开 `02_Model/STEP/` 中 5 个 `.stp` 文件，但这些中性格式文件不包含完整装配关系和验收报告。
 
 ## 二、文件怎么读
 
 | 文件 | 内容 |
 |---|---|
-| `Busbar_Automation_V2.SLDASM` | 推荐首先打开的完整装配体 |
+| `Busbar_Automation.SLDASM` | 推荐首先打开的完整装配体 |
 | `Busbar_01_Horizontal.SLDPRT` | 平弯铜排 |
 | `Busbar_02_Vertical.SLDPRT` | 立弯铜排，装配中带 12 度旋转和位移 |
 | `Busbar_03_Mixed.SLDPRT` | 平弯与立弯组合的混合弯铜排 |
@@ -23,14 +23,16 @@
 | `Terminal_Component.SLDPRT` | 两端元器件的演示替身，装配中复用 10 次 |
 | `Blocking_Component.SLDPRT` | 障碍组件 |
 | `Busbar_*.json` | 实际生成各零件所用的中心线路线和截面参数 |
-| `Busbar_*.step` | 便于跨 CAD 软件查看的中性格式 |
+| `02_Model/STEP/Busbar_*.stp` | 集中存放、便于跨 CAD 软件查看的中性格式 |
 | `acceptance_report.json` | SolidWorks 实跑自动生成的机器可读验收记录 |
 
-截图和报告副本位于 `03_Evidence/V2/`。原始题图位于 `01_Requirement/original_requirement.jpg`。
+装配总览、验证联系表、20 张分项证据面板、图片索引、图像清单和报告副本位于 `03_Evidence/Final/`。原始需求截图仅在仓库中用于追溯，不进入正式交付 ZIP。
+
+中性格式模型集中位于 `02_Model/STEP/`。每个 STEP 文件与 `03_Evidence/Final/validation_images/` 中 4 张图片使用相同模型名前缀，可直接按名称对应。
 
 ## 三、核对验收证据
 
-打开 `03_Evidence/V2/acceptance_report.json`，检查：
+打开 `03_Evidence/Final/acceptance_report.json`，检查：
 
 - `status` 为 `PASS`
 - `acceptanceChecks` 共 14 项且 `passed` 均为 `true`
@@ -80,7 +82,7 @@ Result: 12/12 passed
 
 ```powershell
 .\scripts\run-solidworks-demo.ps1 `
-  -OutputDirectory work\final_v2 `
+  -OutputDirectory work\final `
   -Overwrite `
   -DiscardOpenTargetChanges
 ```
@@ -135,7 +137,7 @@ $exe = '.\src\BusbarAutomation.SolidWorks\bin\Release\net9.0-windows\BusbarAutom
 
 **提示文件需要重建**：执行强制重建后保存。交付报告已验证该流程成功。
 
-**提示缺失引用**：确认整个 ZIP 已完整解压，且没有只移动 `.SLDASM`。所有引用应位于同一个 `V2_Portable_Package` 目录。
+**提示缺失引用**：确认整个 ZIP 已完整解压，且没有只移动 `.SLDASM`。所有引用应位于同一个 `Portable_Package` 目录。
 
 **构建找不到 Interop DLL**：确认安装的是 SolidWorks 2024 x64；非标准安装路径可按 `src/BusbarAutomation.SolidWorks/README.md` 传入 `SolidWorksInstallDir`。
 

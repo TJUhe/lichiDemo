@@ -1,0 +1,333 @@
+﻿{
+    "schemaVersion":  "1.0",
+    "source":  {
+                   "description":  "SolidWorks 实际截图 + acceptance_report.json 确定性叠加",
+                   "rawCapture":  "SolidWorks 实际场景隔离截图",
+                   "overlayData":  "03_Evidence/Final/acceptance_report.json",
+                   "acceptanceReportSha256":  "777694020094905d91390c94d8df0e1eef8de03fa761cc01c1da0fdaf3e7e6cd"
+               },
+    "imageCount":  20,
+    "contactSheet":  "03_Evidence/Final/validation_contact_sheet.png",
+    "records":  [
+                    {
+                        "evidenceId":  "SW-01-ISO",
+                        "model":  "Busbar_01_Horizontal",
+                        "scenario":  "horizontal",
+                        "view":  "Isometric",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_01_Horizontal_Isometric.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_01_Horizontal_Isometric.png",
+                        "stepFile":  "02_Model/STEP/Busbar_01_Horizontal.stp",
+                        "stepSha256":  "df6c0571eccd97787a72ce3d6477746929f9ebd95ff92a826ee1c1719ab6e3e8",
+                        "rawImageSha256":  "ddfbffa01fe197258f94eb46b88a1f52c49143713e7037bf3be136e059d2f99c",
+                        "imageSha256":  "b4c5c63c699655ffee5ae21bae780fd48a2654e1ade00c30dc8bad1cdb189b13",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-02-FRONT",
+                        "model":  "Busbar_01_Horizontal",
+                        "scenario":  "horizontal",
+                        "view":  "Front",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_01_Horizontal_Front.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_01_Horizontal_Front.png",
+                        "stepFile":  "02_Model/STEP/Busbar_01_Horizontal.stp",
+                        "stepSha256":  "df6c0571eccd97787a72ce3d6477746929f9ebd95ff92a826ee1c1719ab6e3e8",
+                        "rawImageSha256":  "6e57a5ca11942bf188d1c7673faf88875e81a48d851e7847737bbd78ada8cd77",
+                        "imageSha256":  "cd2c1636351665c9e15c8e46718943a27e422e34494b0651745588929fdb635d",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-03-TOP",
+                        "model":  "Busbar_01_Horizontal",
+                        "scenario":  "horizontal",
+                        "view":  "Top",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_01_Horizontal_Top.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_01_Horizontal_Top.png",
+                        "stepFile":  "02_Model/STEP/Busbar_01_Horizontal.stp",
+                        "stepSha256":  "df6c0571eccd97787a72ce3d6477746929f9ebd95ff92a826ee1c1719ab6e3e8",
+                        "rawImageSha256":  "8a29adeef1033c77c2001fa6f348ee6bf31cc159fa4a507e2075feb2dc91e4ce",
+                        "imageSha256":  "97be2df84eb3922a9de8d570f13c3a025b9490d591d81c2102620febed05463e",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-04-RIGHT",
+                        "model":  "Busbar_01_Horizontal",
+                        "scenario":  "horizontal",
+                        "view":  "Right",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_01_Horizontal_Right.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_01_Horizontal_Right.png",
+                        "stepFile":  "02_Model/STEP/Busbar_01_Horizontal.stp",
+                        "stepSha256":  "df6c0571eccd97787a72ce3d6477746929f9ebd95ff92a826ee1c1719ab6e3e8",
+                        "rawImageSha256":  "514d173e6a3e043221c05409a4eeafad374085eb4fb8fd3b48aa8f08a78e4b06",
+                        "imageSha256":  "44cf665b14eefe65a5ea85377b65b7983f6ff73f20bc0de82a1ec9556cd0f429",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-05-ISO",
+                        "model":  "Busbar_02_Vertical",
+                        "scenario":  "vertical",
+                        "view":  "Isometric",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_02_Vertical_Isometric.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_02_Vertical_Isometric.png",
+                        "stepFile":  "02_Model/STEP/Busbar_02_Vertical.stp",
+                        "stepSha256":  "8c37d1151d9acffa15e35033bac1ccfd0e76e06ec227f19acdbaecebfc98dd92",
+                        "rawImageSha256":  "cab67211c0021539a5656143010e82c939dd076826441717cf90303a55e963f6",
+                        "imageSha256":  "cf3f9a274c0d69aa211b61174174dfe8d064e57eef3f1450a17b147dea9d5c08",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-06-FRONT",
+                        "model":  "Busbar_02_Vertical",
+                        "scenario":  "vertical",
+                        "view":  "Front",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_02_Vertical_Front.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_02_Vertical_Front.png",
+                        "stepFile":  "02_Model/STEP/Busbar_02_Vertical.stp",
+                        "stepSha256":  "8c37d1151d9acffa15e35033bac1ccfd0e76e06ec227f19acdbaecebfc98dd92",
+                        "rawImageSha256":  "b347d9605337ba9abcfa6f5583164a073ac7d579d0145d6750baec7689bdd758",
+                        "imageSha256":  "ddbdcc29e1c16c71c9a92534feb6ddc0daa21a8166d7f8da543343f7b72bcb76",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-07-TOP",
+                        "model":  "Busbar_02_Vertical",
+                        "scenario":  "vertical",
+                        "view":  "Top",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_02_Vertical_Top.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_02_Vertical_Top.png",
+                        "stepFile":  "02_Model/STEP/Busbar_02_Vertical.stp",
+                        "stepSha256":  "8c37d1151d9acffa15e35033bac1ccfd0e76e06ec227f19acdbaecebfc98dd92",
+                        "rawImageSha256":  "cdb8b1e48d618589688052de3d7c6cdb39f4a9e7d5aa70646a15c38d45274ab3",
+                        "imageSha256":  "c90a68c2c06c94a346f19ad5c779e7a6c4891c3d5f453b22c26b663ccde919a8",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-08-RIGHT",
+                        "model":  "Busbar_02_Vertical",
+                        "scenario":  "vertical",
+                        "view":  "Right",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_02_Vertical_Right.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_02_Vertical_Right.png",
+                        "stepFile":  "02_Model/STEP/Busbar_02_Vertical.stp",
+                        "stepSha256":  "8c37d1151d9acffa15e35033bac1ccfd0e76e06ec227f19acdbaecebfc98dd92",
+                        "rawImageSha256":  "cb3dfa5101d8558a77ccaffe87f1d5f9bc425f28c45b65bebc0e91efdae620aa",
+                        "imageSha256":  "c698cea9d2cdc0ba1a348213cb84d512663e8412bb60567cf46bdba25c0bcc3b",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-09-ISO",
+                        "model":  "Busbar_03_Mixed",
+                        "scenario":  "mixed",
+                        "view":  "Isometric",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_03_Mixed_Isometric.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_03_Mixed_Isometric.png",
+                        "stepFile":  "02_Model/STEP/Busbar_03_Mixed.stp",
+                        "stepSha256":  "b4228501e4940485bd58baba558efb2408f23338f4af7c9afb6ebfc0de2f07ae",
+                        "rawImageSha256":  "db6506060862745861cd67831e328ac67fe04c2825e7e5460c46f8caaf10af2e",
+                        "imageSha256":  "e16704884d9265d91a614f8b5daf30e7967ef741bf48b18dfa890efe2bf8c7f0",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-10-FRONT",
+                        "model":  "Busbar_03_Mixed",
+                        "scenario":  "mixed",
+                        "view":  "Front",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_03_Mixed_Front.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_03_Mixed_Front.png",
+                        "stepFile":  "02_Model/STEP/Busbar_03_Mixed.stp",
+                        "stepSha256":  "b4228501e4940485bd58baba558efb2408f23338f4af7c9afb6ebfc0de2f07ae",
+                        "rawImageSha256":  "3a2e4d2083c1b5887cf86b33becb51c45481bed728616a905609bb29c1d3fcef",
+                        "imageSha256":  "abe0c61755244fc8ae5788db33efcfef5e40bd0e78fb17fd65c4840075548ec3",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-11-TOP",
+                        "model":  "Busbar_03_Mixed",
+                        "scenario":  "mixed",
+                        "view":  "Top",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_03_Mixed_Top.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_03_Mixed_Top.png",
+                        "stepFile":  "02_Model/STEP/Busbar_03_Mixed.stp",
+                        "stepSha256":  "b4228501e4940485bd58baba558efb2408f23338f4af7c9afb6ebfc0de2f07ae",
+                        "rawImageSha256":  "87b147eb458a43331adcfcb255a2845cdd3325ecd1b98e73b8e96ad23eb44cdd",
+                        "imageSha256":  "c04b1f6e70626c93c3b1e4dd3e6476224f88d710cb48abc7d7b49139b797d830",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-12-RIGHT",
+                        "model":  "Busbar_03_Mixed",
+                        "scenario":  "mixed",
+                        "view":  "Right",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_03_Mixed_Right.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_03_Mixed_Right.png",
+                        "stepFile":  "02_Model/STEP/Busbar_03_Mixed.stp",
+                        "stepSha256":  "b4228501e4940485bd58baba558efb2408f23338f4af7c9afb6ebfc0de2f07ae",
+                        "rawImageSha256":  "3c016afd5f9613f923a46fc9b407a6ac6aaf35c10a241b84bfddf385c41321b4",
+                        "imageSha256":  "20913547aa3f45413d6aade2a6e411d11fb5b188851c8963b2905eac651d91aa",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-13-ISO",
+                        "model":  "Busbar_04_Obstacle_Detour",
+                        "scenario":  "obstacle",
+                        "view":  "Isometric",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_04_Obstacle_Detour_Isometric.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_04_Obstacle_Detour_Isometric.png",
+                        "stepFile":  "02_Model/STEP/Busbar_04_Obstacle_Detour.stp",
+                        "stepSha256":  "068f5b21fc04d04e17da4045d703d60a20374e10ea1be5063d2f4fe0740a8802",
+                        "rawImageSha256":  "3e3e07ad24c0f25f4db179722aca74c068b6af22419f7aa44638bff71b404776",
+                        "imageSha256":  "2cecd7a42c063e533b75e20ca9f60db5c26df5b7a0a8eb3e4a466b8a2b29a2d6",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-14-FRONT",
+                        "model":  "Busbar_04_Obstacle_Detour",
+                        "scenario":  "obstacle",
+                        "view":  "Front",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_04_Obstacle_Detour_Front.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_04_Obstacle_Detour_Front.png",
+                        "stepFile":  "02_Model/STEP/Busbar_04_Obstacle_Detour.stp",
+                        "stepSha256":  "068f5b21fc04d04e17da4045d703d60a20374e10ea1be5063d2f4fe0740a8802",
+                        "rawImageSha256":  "509282b787bd9fbe58feb66dc14c823f142e04ddf4ee3abae14c752b8c507d70",
+                        "imageSha256":  "6f14c21d3b52dea6cc90ebce4e020fa6f4398e82afc4e91f5220e96b6ee5c8d3",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-15-TOP",
+                        "model":  "Busbar_04_Obstacle_Detour",
+                        "scenario":  "obstacle",
+                        "view":  "Top",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_04_Obstacle_Detour_Top.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_04_Obstacle_Detour_Top.png",
+                        "stepFile":  "02_Model/STEP/Busbar_04_Obstacle_Detour.stp",
+                        "stepSha256":  "068f5b21fc04d04e17da4045d703d60a20374e10ea1be5063d2f4fe0740a8802",
+                        "rawImageSha256":  "21d2223eba47440862eda9b2cb922626397d90a89f756a240e14f384391ed55a",
+                        "imageSha256":  "ada9cb1ec69e9cc344f6b2b0c5418bfbb7a213d165094fdb9e29a13cef864f92",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-16-RIGHT",
+                        "model":  "Busbar_04_Obstacle_Detour",
+                        "scenario":  "obstacle",
+                        "view":  "Right",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_04_Obstacle_Detour_Right.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_04_Obstacle_Detour_Right.png",
+                        "stepFile":  "02_Model/STEP/Busbar_04_Obstacle_Detour.stp",
+                        "stepSha256":  "068f5b21fc04d04e17da4045d703d60a20374e10ea1be5063d2f4fe0740a8802",
+                        "rawImageSha256":  "ef6a9eef1e6228ae66a5ba3e90675c826b6f9bc3160ccb0adbd90c1bba7c5fb4",
+                        "imageSha256":  "6cc5f0b16b920207beed476138022ade73ef5064676279ae26ce42b975078093",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-17-ISO",
+                        "model":  "Busbar_05_Arbitrary_Frame",
+                        "scenario":  "arbitrary",
+                        "view":  "Isometric",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_05_Arbitrary_Frame_Isometric.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_05_Arbitrary_Frame_Isometric.png",
+                        "stepFile":  "02_Model/STEP/Busbar_05_Arbitrary_Frame.stp",
+                        "stepSha256":  "43cdf1732addef288b8719c0cd4bd60d5b7f05bf0635e06acc9d986b0f2f6a89",
+                        "rawImageSha256":  "05257fcd1b9ecf589adf660e7bff80d657e428ad4832c129f0bacc4522a0408b",
+                        "imageSha256":  "d26f896d61ae537f7c1e0b2ba013f9c8d402e587d6e08b64846f685dd73a1c4b",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-18-FRONT",
+                        "model":  "Busbar_05_Arbitrary_Frame",
+                        "scenario":  "arbitrary",
+                        "view":  "Front",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_05_Arbitrary_Frame_Front.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_05_Arbitrary_Frame_Front.png",
+                        "stepFile":  "02_Model/STEP/Busbar_05_Arbitrary_Frame.stp",
+                        "stepSha256":  "43cdf1732addef288b8719c0cd4bd60d5b7f05bf0635e06acc9d986b0f2f6a89",
+                        "rawImageSha256":  "87851a3cd51903952676e1045b4c04b511c5a4b2b11951943872014f756d6eee",
+                        "imageSha256":  "4d998a82f7b0a5bd3a1ee85e1aa99f535a16b4282313beb392ecb429e74cc69c",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-19-TOP",
+                        "model":  "Busbar_05_Arbitrary_Frame",
+                        "scenario":  "arbitrary",
+                        "view":  "Top",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_05_Arbitrary_Frame_Top.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_05_Arbitrary_Frame_Top.png",
+                        "stepFile":  "02_Model/STEP/Busbar_05_Arbitrary_Frame.stp",
+                        "stepSha256":  "43cdf1732addef288b8719c0cd4bd60d5b7f05bf0635e06acc9d986b0f2f6a89",
+                        "rawImageSha256":  "95f1aa83abf54b8b6e8a44efa12e00bbac70a7c927091a1e4ed18b4b1e0525eb",
+                        "imageSha256":  "5df37a86e929c5ef778b833d9911b6a352f447f242f6410e4789d697b058ae6e",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    },
+                    {
+                        "evidenceId":  "SW-20-RIGHT",
+                        "model":  "Busbar_05_Arbitrary_Frame",
+                        "scenario":  "arbitrary",
+                        "view":  "Right",
+                        "imageFile":  "03_Evidence/Final/validation_images/Busbar_05_Arbitrary_Frame_Right.png",
+                        "rawImageFile":  "work/validation-raw/Busbar_05_Arbitrary_Frame_Right.png",
+                        "stepFile":  "02_Model/STEP/Busbar_05_Arbitrary_Frame.stp",
+                        "stepSha256":  "43cdf1732addef288b8719c0cd4bd60d5b7f05bf0635e06acc9d986b0f2f6a89",
+                        "rawImageSha256":  "7b4b2e3ad4ec4f8474c86bf3c56dc6ba59678791db2655417fb838dc77746aca",
+                        "imageSha256":  "6e2e0b3784c4b5e1ec7122c601738536e8ac02e1f9cc775e35e9f171d8b2561b",
+                        "dimensions":  {
+                                           "width":  1800,
+                                           "height":  1200
+                                       }
+                    }
+                ]
+}

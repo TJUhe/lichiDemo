@@ -31,8 +31,8 @@ namespace BusbarAutomation.SolidWorks
             outputDirectory = Path.GetFullPath(outputDirectory);
             Directory.CreateDirectory(outputDirectory);
 
-            var assemblyPath = Path.Combine(outputDirectory, "Busbar_Automation_V2.SLDASM");
-            var previewPath = Path.Combine(outputDirectory, "Busbar_Automation_V2_Isometric.bmp");
+            var assemblyPath = Path.Combine(outputDirectory, "Busbar_Automation.SLDASM");
+            var previewPath = Path.Combine(outputDirectory, "Busbar_Automation_Isometric.bmp");
             var reportPath = Path.Combine(outputDirectory, "acceptance_report.json");
             var terminalPartPath = Path.Combine(outputDirectory, "Terminal_Component.SLDPRT");
             var obstaclePartPath = Path.Combine(outputDirectory, "Blocking_Component.SLDPRT");
@@ -684,7 +684,7 @@ namespace BusbarAutomation.SolidWorks
         {
             var auditDirectory = Path.Combine(
                 Path.GetTempPath(),
-                "BusbarAutomation.V2.PortableAudit." + Guid.NewGuid().ToString("N"));
+                "BusbarAutomation.PortableAudit." + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(auditDirectory);
             foreach (var sourcePath in Directory.EnumerateFiles(packageDirectory))
             {
