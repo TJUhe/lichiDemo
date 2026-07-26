@@ -1,0 +1,39 @@
+{
+  "schema": "solidworks-portable-package/2",
+  "createdUtc": "2026-07-26T09:43:26.0928018Z",
+  "strategy": "CopyDocumentFallback",
+  "nativePackAndGoError": "IModelDocExtension.GetPackAndGo failed with HRESULT 0x80010105 RPC_E_SERVERFAULT: SolidWorks server returned an unexpected exception.",
+  "copyDocumentError": 0,
+  "sourceAssemblyName": "UniversalBusbarDemo_20260726_170423.SLDASM",
+  "packageAssembly": "UniversalBusbarDemo_20260726_170423.SLDASM",
+  "flattened": true,
+  "dependencyTraversal": true,
+  "storedReferenceSearch": false,
+  "includeSuppressed": true,
+  "documents": [
+    {"sourceName": "UBB_A_planar_5x30_20260726_170452.SLDPRT", "path": "UBB_A_planar_5x30_20260726_170452.SLDPRT", "virtual": false, "documentStatus": 0, "saveStatus": 0, "bytes": 92802, "sha256": "c114c2b318e873266f4d18cd0502c241182305921810003242c997203bce304f"},
+    {"sourceName": "UBB_B_vertical_5x30_20260726_170502.SLDPRT", "path": "UBB_B_vertical_5x30_20260726_170502.SLDPRT", "virtual": false, "documentStatus": 0, "saveStatus": 0, "bytes": 115754, "sha256": "3477c3d5fd74969362280fe5b2fb61a65d673fb55f3b1ef06f926dd8a43f0c3c"},
+    {"sourceName": "UBB_C_mixed_5x30_20260726_170512.SLDPRT", "path": "UBB_C_mixed_5x30_20260726_170512.SLDPRT", "virtual": false, "documentStatus": 0, "saveStatus": 0, "bytes": 183066, "sha256": "275397c6fdbdcc21491d0fb0c7c0ba79712386c3a63f6284954a80131a12f57d"},
+    {"sourceName": "UniversalBusbarDemo_20260726_170423.SLDASM", "path": "UniversalBusbarDemo_20260726_170423.SLDASM", "virtual": false, "documentStatus": 0, "saveStatus": 0, "bytes": 207788, "sha256": "3a70389faf8110dfcdcc0f4dbe5a0e074149f3f988a0f3603430163c91df32f4"},
+    {"sourceName": "UniversalBusbarDemo_20260726_170423_SourceFixture.SLDPRT", "path": "UniversalBusbarDemo_20260726_170423_SourceFixture.SLDPRT", "virtual": false, "documentStatus": 0, "saveStatus": 0, "bytes": 57068, "sha256": "434679ad6dba91083b7de6445c37b0ebeb5d62b1fe2cf4d282b3e8247f616a7e"},
+    {"sourceName": "UniversalBusbarDemo_20260726_170423_TargetFixture.SLDPRT", "path": "UniversalBusbarDemo_20260726_170423_TargetFixture.SLDPRT", "virtual": false, "documentStatus": 0, "saveStatus": 0, "bytes": 51735, "sha256": "604cebf64a9bacbcdbea192dd27d2a47dcbeb1ff2dfd93ff6c6ba364499f89a6"}
+  ],
+  "isolationVerification": {
+    "status": "PASS",
+    "error": null,
+    "separateProcess": true,
+    "openErrors": 0,
+    "openWarnings": 32,
+    "resolveStatus": 2,
+    "rebuildPassed": true,
+    "expectedComponentCount": 7,
+    "componentCount": 7,
+    "expectedUniquePartCount": 5,
+    "uniquePartCount": 5,
+    "interferenceCount": 0,
+    "interferenceError": null,
+    "dependencies": ["UBB_A_planar_5x30_20260726_170452.SLDPRT", "UBB_B_vertical_5x30_20260726_170502.SLDPRT", "UBB_C_mixed_5x30_20260726_170512.SLDPRT", "UniversalBusbarDemo_20260726_170423_SourceFixture.SLDPRT", "UniversalBusbarDemo_20260726_170423_TargetFixture.SLDPRT"],
+    "missingDependencies": [],
+    "externalDependencies": []
+  }
+}

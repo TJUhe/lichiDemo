@@ -1,0 +1,75 @@
+{
+  "schema": "busbar-process-evidence/2",
+  "busbarCount": 3,
+  "busbars": [
+    {
+      "routeName": "UBB_A_planar",
+      "partFile": "E:\\solidWorks\\universal_busbar_result_v5_work\\UBB_A_planar_5x30_20260726_170452.SLDPRT",
+      "geometryKind": "FilletedRectangularSolidSweep",
+      "isSheetMetal": false,
+      "flatPatternExported": true,
+      "flatPatternFile": "E:\\solidWorks\\universal_busbar_result_v5_work\\flat_patterns\\UBB_A_planar_5x30_20260726_170452_developed.dxf",
+      "bendKind": "Horizontal",
+      "pairOrigin": "config",
+      "startPortId": "UniversalBusbarDemo_20260726_170423_SourceFixture-1.A_OUT",
+      "endPortId": "UniversalBusbarDemo_20260726_170423_TargetFixture-1.A_IN",
+      "mounting": { "startMarginMm": 35, "endMarginMm": 35, "startHoleDiameterMm": 13, "endHoleDiameterMm": 13 },
+      "profile": { "widthMm": 30, "thicknessMm": 5, "nominalInnerBendRadiusMm": 8, "kFactor": 0.47 },
+      "sharpLengthMm": 690,
+      "developedLengthMm": 667.429,
+      "bendCount": 2,
+      "bends": [
+        { "index": 1, "plane": "Horizontal", "angleDeg": 90, "innerRadiusMm": 8, "centerlineRadiusMm": 23, "formedDimensionMm": 30, "bendAllowanceMm": 34.715, "bendDeductionMm": 11.285, "tangentLengthMm": 23, "developedPositionMm": 89.357, "cornerMm": [-80, -60, 26.5] },
+        { "index": 2, "plane": "Horizontal", "angleDeg": 90, "innerRadiusMm": 8, "centerlineRadiusMm": 23, "formedDimensionMm": 30, "bendAllowanceMm": 34.715, "bendDeductionMm": 11.285, "tangentLengthMm": 23, "developedPositionMm": 228.072, "cornerMm": [-230, -60, 26.5] }
+      ],
+      "warnings": ["NATIVE_3D_SHEET_METAL_UNAVAILABLE_USING_FILLETED_SOLID_SWEEP", "DEVELOPED_DXF_FROM_BEND_TABLE_NOT_NATIVE_SHEET_METAL"]
+    },
+    {
+      "routeName": "UBB_B_vertical",
+      "partFile": "E:\\solidWorks\\universal_busbar_result_v5_work\\UBB_B_vertical_5x30_20260726_170502.SLDPRT",
+      "geometryKind": "FilletedRectangularSolidSweep",
+      "isSheetMetal": false,
+      "flatPatternExported": true,
+      "flatPatternFile": "E:\\solidWorks\\universal_busbar_result_v5_work\\flat_patterns\\UBB_B_vertical_5x30_20260726_170502_developed.dxf",
+      "bendKind": "Vertical",
+      "pairOrigin": "config",
+      "startPortId": "UniversalBusbarDemo_20260726_170423_SourceFixture-1.B_OUT",
+      "endPortId": "UniversalBusbarDemo_20260726_170423_TargetFixture-2.B_IN",
+      "mounting": { "startMarginMm": 35, "endMarginMm": 35, "startHoleDiameterMm": 13, "endHoleDiameterMm": 13 },
+      "profile": { "widthMm": 30, "thicknessMm": 5, "nominalInnerBendRadiusMm": 8, "kFactor": 0.47 },
+      "sharpLengthMm": 664,
+      "developedLengthMm": 654.515,
+      "bendCount": 2,
+      "bends": [
+        { "index": 1, "plane": "Vertical", "angleDeg": 90, "innerRadiusMm": 8, "centerlineRadiusMm": 10.5, "formedDimensionMm": 5, "bendAllowanceMm": 16.258, "bendDeductionMm": 4.742, "tangentLengthMm": 10.5, "developedPositionMm": 92.629, "cornerMm": [0, -60, 26.5] },
+        { "index": 2, "plane": "Vertical", "angleDeg": 90, "innerRadiusMm": 8, "centerlineRadiusMm": 10.5, "formedDimensionMm": 5, "bendAllowanceMm": 16.258, "bendDeductionMm": 4.742, "tangentLengthMm": 10.5, "developedPositionMm": 211.887, "cornerMm": [0, -60, -97.5] }
+      ],
+      "warnings": ["NATIVE_3D_SHEET_METAL_UNAVAILABLE_USING_FILLETED_SOLID_SWEEP", "DEVELOPED_DXF_FROM_BEND_TABLE_NOT_NATIVE_SHEET_METAL"]
+    },
+    {
+      "routeName": "UBB_C_mixed",
+      "partFile": "E:\\solidWorks\\universal_busbar_result_v5_work\\UBB_C_mixed_5x30_20260726_170512.SLDPRT",
+      "geometryKind": "FilletedRectangularSolidSweep",
+      "isSheetMetal": false,
+      "flatPatternExported": true,
+      "flatPatternFile": "E:\\solidWorks\\universal_busbar_result_v5_work\\flat_patterns\\UBB_C_mixed_5x30_20260726_170512_developed.dxf",
+      "bendKind": "Mixed",
+      "pairOrigin": "config",
+      "startPortId": "UniversalBusbarDemo_20260726_170423_SourceFixture-1.C_OUT",
+      "endPortId": "UniversalBusbarDemo_20260726_170423_TargetFixture-3.C_IN",
+      "mounting": { "startMarginMm": 35, "endMarginMm": 35, "startHoleDiameterMm": 13, "endHoleDiameterMm": 13 },
+      "profile": { "widthMm": 30, "thicknessMm": 5, "nominalInnerBendRadiusMm": 8, "kFactor": 0.47 },
+      "sharpLengthMm": 814,
+      "developedLengthMm": 781.945,
+      "bendCount": 4,
+      "bends": [
+        { "index": 1, "plane": "Vertical", "angleDeg": 90, "innerRadiusMm": 8, "centerlineRadiusMm": 10.5, "formedDimensionMm": 5, "bendAllowanceMm": 16.258, "bendDeductionMm": 4.742, "tangentLengthMm": 10.5, "developedPositionMm": 92.629, "cornerMm": [80, -60, 26.5] },
+        { "index": 2, "plane": "Vertical", "angleDeg": 90, "innerRadiusMm": 8, "centerlineRadiusMm": 10.5, "formedDimensionMm": 5, "bendAllowanceMm": 16.258, "bendDeductionMm": 4.742, "tangentLengthMm": 10.5, "developedPositionMm": 211.887, "cornerMm": [80, -60, -97.5] },
+        { "index": 3, "plane": "Horizontal", "angleDeg": 90, "innerRadiusMm": 8, "centerlineRadiusMm": 23, "formedDimensionMm": 30, "bendAllowanceMm": 34.715, "bendDeductionMm": 11.285, "tangentLengthMm": 23, "developedPositionMm": 553.873, "cornerMm": [80, 290, -97.5] },
+        { "index": 4, "plane": "Horizontal", "angleDeg": 90, "innerRadiusMm": 8, "centerlineRadiusMm": 23, "formedDimensionMm": 30, "bendAllowanceMm": 34.715, "bendDeductionMm": 11.285, "tangentLengthMm": 23, "developedPositionMm": 692.587, "cornerMm": [230, 290, -97.5] }
+      ],
+      "warnings": ["NATIVE_3D_SHEET_METAL_UNAVAILABLE_USING_FILLETED_SOLID_SWEEP", "DEVELOPED_DXF_FROM_BEND_TABLE_NOT_NATIVE_SHEET_METAL"]
+    }
+  ],
+  "notes": ["Generated by SolidWorks live run against UniversalBusbarDemo_20260726_170423.SLDASM", "Profile 30x5 mm, nominal inner R=8 mm, K=0.47"]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "solidworks-busbar-delivery/3",
+  "deliveryAcceptance": {
+    "status": "PASS",
+    "checks": [
+      {"id": "PAIRING_COMPLETE", "passed": true, "detail": "resolved=3, requested=3"},
+      {"id": "ROUTES_VALID", "passed": true, "detail": "3 route(s); every route must pass static validation"},
+      {"id": "ENDPOINT_DIRECTIONS", "passed": true, "detail": "start/end lead directions must match their port contracts"},
+      {"id": "ENDPOINT_NORMALS", "passed": true, "detail": "start/end busbar broad-face normals must match their terminal normals"},
+      {"id": "DEMO_BEND_FAMILIES", "passed": true, "detail": "demo must include horizontal, vertical, and mixed bends"},
+      {"id": "PART_COUNT", "passed": true, "detail": "parts=3, routes=3"},
+      {"id": "FILLETED_SINGLE_SWEEP", "passed": true, "detail": "every busbar must use one filleted rectangular sweep; segment fallback is rejected"},
+      {"id": "TERMINAL_HOLES", "passed": true, "detail": "both terminal hole operations must complete without a hole warning"},
+      {"id": "DEVELOPED_DXF", "passed": true, "detail": "one non-empty developed DXF is required for every busbar"},
+      {"id": "NO_PROCESS_FALLBACK", "passed": true, "detail": "no radius-less geometry or failed process export is allowed"},
+      {"id": "GENERATION_ERRORS", "passed": true, "detail": "none"},
+      {"id": "ASSEMBLY_SAVE", "passed": true, "detail": "saved=True, errors=0"},
+      {"id": "INTERFERENCE_ENGINE", "passed": true, "detail": "count=0, detailsComplete=True, error=none"},
+      {"id": "ZERO_SOLID_INTERFERENCE", "passed": true, "detail": "0 SolidWorks interference record(s)"},
+      {"id": "FINAL_ASSEMBLY_SAVE", "passed": true, "detail": "saved=True, errors=0, warnings=0"}
+    ]
+  },
+  "assembly": "E:\\solidWorks\\universal_busbar_result_v5_work\\UniversalBusbarDemo_20260726_170423.SLDASM",
+  "portCount": 12,
+  "obstacleCount": 0,
+  "requestedRouteCount": 3,
+  "generatedPartCount": 3,
+  "solidWorksInterferenceCount": 0,
+  "solidWorksInterferenceError": null,
+  "solidWorksInterferenceDetailsComplete": true,
+  "solidWorksInterferences": [
+  ],
+  "routes": [
+    {"name": "UBB_A_planar", "success": true, "pairOrigin": "config", "startPortId": "UniversalBusbarDemo_20260726_170423_SourceFixture-1.A_OUT", "endPortId": "UniversalBusbarDemo_20260726_170423_TargetFixture-1.A_IN", "bendKind": "Horizontal", "bendCount": 2, "endpointDirectionsSatisfied": true, "endpointNormalsSatisfied": true, "pointsMm": [
+      [-80, 0, 26.5],
+      [-80, -60, 26.5],
+      [-230, -60, 26.5],
+      [-230, 350, 26.5]
+    ], "issues": [ ]},
+    {"name": "UBB_B_vertical", "success": true, "pairOrigin": "config", "startPortId": "UniversalBusbarDemo_20260726_170423_SourceFixture-1.B_OUT", "endPortId": "UniversalBusbarDemo_20260726_170423_TargetFixture-2.B_IN", "bendKind": "Vertical", "bendCount": 2, "endpointDirectionsSatisfied": true, "endpointNormalsSatisfied": true, "pointsMm": [
+      [0, 0, 26.5],
+      [0, -60, 26.5],
+      [0, -60, -97.5],
+      [0, 350, -97.5]
+    ], "issues": [ ]},
+    {"name": "UBB_C_mixed", "success": true, "pairOrigin": "config", "startPortId": "UniversalBusbarDemo_20260726_170423_SourceFixture-1.C_OUT", "endPortId": "UniversalBusbarDemo_20260726_170423_TargetFixture-3.C_IN", "bendKind": "Mixed", "bendCount": 4, "endpointDirectionsSatisfied": true, "endpointNormalsSatisfied": true, "pointsMm": [
+      [80, 0, 26.5],
+      [80, -60, 26.5],
+      [80, -60, -97.5],
+      [80, 290, -97.5],
+      [230, 290, -97.5],
+      [230, 350, -97.5]
+    ], "issues": [ ]}
+  ],
+  "generationErrors": [
+  ]
+}

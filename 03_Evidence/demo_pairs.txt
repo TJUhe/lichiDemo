@@ -1,0 +1,4 @@
+# Generated pair map for the independent demo fixtures.
+UBB_A_planar|UniversalBusbarDemo_20260726_170423_SourceFixture-1.A_OUT|UniversalBusbarDemo_20260726_170423_TargetFixture-1.A_IN
+UBB_B_vertical|UniversalBusbarDemo_20260726_170423_SourceFixture-1.B_OUT|UniversalBusbarDemo_20260726_170423_TargetFixture-2.B_IN
+UBB_C_mixed|UniversalBusbarDemo_20260726_170423_SourceFixture-1.C_OUT|UniversalBusbarDemo_20260726_170423_TargetFixture-3.C_IN

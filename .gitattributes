@@ -1,0 +1,11 @@
+* text=auto
+*.md text eol=lf
+*.json text eol=crlf
+*.csv text eol=crlf
+*.log text eol=crlf
+*.txt text eol=crlf
+*.dxf text eol=crlf
+*.SLDASM binary
+*.SLDPRT binary
+*.jpg binary
+*.png binary

@@ -1,0 +1,27 @@
+# IDE and build outputs
+.vs/
+.idea/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.pdb
+*.dll
+*.exe
+
+# Local run artifacts
+*.zip
+*.7z
+*.tmp
+*.bak
+*.swp
+~$*
+*_failed_*/
+artifacts/
+work/
+
+# Logs are ignored except the reviewed baseline evidence.
+*.log
+!03_Evidence/*.log
+

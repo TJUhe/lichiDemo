@@ -1,0 +1,9 @@
+﻿Route,BendIndex,BendPlane,AngleDeg,NominalInnerRadiusMm,CenterlineRadiusMm,FormedDimensionMm,SectionThicknessMm,KFactor,BendAllowanceMm,BendDeductionMm,TangentLengthMm,DevelopedPositionMm,CornerX_mm,CornerY_mm,CornerZ_mm
+UBB_A_planar,1,Horizontal,90,8,23,30,5,0.47,34.715,11.285,23,89.357,-80,-60,26.5
+UBB_A_planar,2,Horizontal,90,8,23,30,5,0.47,34.715,11.285,23,228.072,-230,-60,26.5
+UBB_B_vertical,1,Vertical,90,8,10.5,5,5,0.47,16.258,4.742,10.5,92.629,0,-60,26.5
+UBB_B_vertical,2,Vertical,90,8,10.5,5,5,0.47,16.258,4.742,10.5,211.887,0,-60,-97.5
+UBB_C_mixed,1,Vertical,90,8,10.5,5,5,0.47,16.258,4.742,10.5,92.629,80,-60,26.5
+UBB_C_mixed,2,Vertical,90,8,10.5,5,5,0.47,16.258,4.742,10.5,211.887,80,-60,-97.5
+UBB_C_mixed,3,Horizontal,90,8,23,30,5,0.47,34.715,11.285,23,553.873,80,290,-97.5
+UBB_C_mixed,4,Horizontal,90,8,23,30,5,0.47,34.715,11.285,23,692.587,230,290,-97.5

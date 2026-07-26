@@ -1,0 +1,52 @@
+{
+  "schema": "solidworks-model-audit/1",
+  "status": "PASS",
+  "throughAllEnumValue": 1,
+  "parts": [
+    {
+      "file": "UBB_A_planar_5x30_20260726_170452.SLDPRT",
+      "pathAtAudit": "E:\\solidWorks\\SolidWorks_Busbar_Submission_20260726_FINAL\\02_Model\\SolidWorks_Portable_Package\\UBB_A_planar_5x30_20260726_170452.SLDPRT",
+      "bytes": 92802,
+      "sha256": "C114C2B318E873266F4D18CD0502C241182305921810003242C997203BCE304F",
+      "rebuildSucceeded": true,
+      "solidBodyCount": 1,
+      "holeCount": 2,
+      "holes": [
+        {"name": "UBB_A_planar_HoleCut_P1", "featureType": "ICE", "forwardEndCondition": 1, "reverseEndCondition": 1, "bidirectionalThroughAll": true},
+        {"name": "UBB_A_planar_HoleCut_P2", "featureType": "ICE", "forwardEndCondition": 1, "reverseEndCondition": 1, "bidirectionalThroughAll": true}
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "file": "UBB_B_vertical_5x30_20260726_170502.SLDPRT",
+      "pathAtAudit": "E:\\solidWorks\\SolidWorks_Busbar_Submission_20260726_FINAL\\02_Model\\SolidWorks_Portable_Package\\UBB_B_vertical_5x30_20260726_170502.SLDPRT",
+      "bytes": 115754,
+      "sha256": "3477C3D5FD74969362280FE5B2FB61A65D673FB55F3B1EF06F926DD8A43F0C3C",
+      "rebuildSucceeded": true,
+      "solidBodyCount": 1,
+      "holeCount": 2,
+      "holes": [
+        {"name": "UBB_B_vertical_HoleCut_P1", "featureType": "ICE", "forwardEndCondition": 1, "reverseEndCondition": 1, "bidirectionalThroughAll": true},
+        {"name": "UBB_B_vertical_HoleCut_P2", "featureType": "ICE", "forwardEndCondition": 1, "reverseEndCondition": 1, "bidirectionalThroughAll": true}
+      ],
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "file": "UBB_C_mixed_5x30_20260726_170512.SLDPRT",
+      "pathAtAudit": "E:\\solidWorks\\SolidWorks_Busbar_Submission_20260726_FINAL\\02_Model\\SolidWorks_Portable_Package\\UBB_C_mixed_5x30_20260726_170512.SLDPRT",
+      "bytes": 183066,
+      "sha256": "275397C6FDBDCC21491D0FB0C7C0BA79712386C3A63F6284954A80131A12F57D",
+      "rebuildSucceeded": true,
+      "solidBodyCount": 1,
+      "holeCount": 2,
+      "holes": [
+        {"name": "UBB_C_mixed_HoleCut_P1", "featureType": "ICE", "forwardEndCondition": 1, "reverseEndCondition": 1, "bidirectionalThroughAll": true},
+        {"name": "UBB_C_mixed_HoleCut_P2", "featureType": "ICE", "forwardEndCondition": 1, "reverseEndCondition": 1, "bidirectionalThroughAll": true}
+      ],
+      "status": "PASS",
+      "error": null
+    }
+  ]
+}
