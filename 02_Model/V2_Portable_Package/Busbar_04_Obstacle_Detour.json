@@ -1,0 +1,56 @@
+{
+  "bendCenterlineRadiiMm": [
+    10.5,
+    10.5,
+    10.5,
+    10.5
+  ],
+  "bendKinds": [
+    "Vertical",
+    "Vertical",
+    "Vertical",
+    "Vertical"
+  ],
+  "innerBendRadiusMm": 8,
+  "name": "Busbar_Obstacle_Demo",
+  "pointsMm": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "x": 43,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "x": 43,
+      "y": 0,
+      "z": 74.79309367425445
+    },
+    {
+      "x": 137,
+      "y": 0,
+      "z": 74.79309367425445
+    },
+    {
+      "x": 137,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "x": 180,
+      "y": 0,
+      "z": 0
+    }
+  ],
+  "routeClassification": "Vertical",
+  "startWideFaceNormal": {
+    "x": 0,
+    "y": 0,
+    "z": 1
+  },
+  "thicknessMm": 5,
+  "widthMm": 30
+}

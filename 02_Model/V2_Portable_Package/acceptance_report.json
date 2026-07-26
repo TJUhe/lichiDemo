@@ -1,0 +1,538 @@
+{
+  "schemaVersion": "2.2",
+  "generatedAtUtc": "2026-07-26T14:09:48.0528242Z",
+  "status": "PASS",
+  "solidWorks": {
+    "revision": "32.5.0",
+    "processId": 16272,
+    "attachedToPreExistingProcess": true
+  },
+  "outputs": {
+    "assembly": "Busbar_Automation_V2.SLDASM",
+    "preview": "Busbar_Automation_V2_Isometric.bmp",
+    "terminalPart": "Terminal_Component.SLDPRT",
+    "obstaclePart": "Blocking_Component.SLDPRT",
+    "resolvedComponentCount": 16,
+    "portableReopen": {
+      "openErrorCode": 0,
+      "openWarningCode": 32,
+      "openWarningMeaning": "swFileLoadWarning_NeedsRegen",
+      "relocatedPackageAudit": true,
+      "resolveStatus": 0,
+      "postOpenRebuildSucceeded": true,
+      "postOpenSaveSucceeded": true,
+      "componentCount": 16,
+      "resolvedComponentCount": 16,
+      "unresolvedComponentCount": 0,
+      "missingReferenceCount": 0,
+      "outsidePackageReferenceCount": 0,
+      "componentReferences": [
+        "Blocking_Component.SLDPRT",
+        "Busbar_01_Horizontal.SLDPRT",
+        "Busbar_02_Vertical.SLDPRT",
+        "Busbar_03_Mixed.SLDPRT",
+        "Busbar_04_Obstacle_Detour.SLDPRT",
+        "Busbar_05_Arbitrary_Frame.SLDPRT",
+        "Terminal_Component.SLDPRT"
+      ],
+      "interferenceCount": 0,
+      "pass": true
+    }
+  },
+  "manufacturing": {
+    "widthMm": 30,
+    "thicknessMm": 5,
+    "insideBendRadiusMm": 8,
+    "minimumStraightLengthMm": 20,
+    "obstacleClearanceMm": 10,
+    "horizontalCenterlineRadiusFormula": "8 \u002B 30 / 2 = 23 mm",
+    "verticalCenterlineRadiusFormula": "8 \u002B 5 / 2 = 10.5 mm"
+  },
+  "routes": [
+    {
+      "scenario": "horizontal",
+      "name": "Busbar_Horizontal_Demo",
+      "classification": "Horizontal",
+      "bendKinds": [
+        "Horizontal"
+      ],
+      "bendCenterlineRadiiMm": [
+        23
+      ],
+      "pointsMm": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 180,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 180,
+          "y": 100,
+          "z": 0
+        }
+      ],
+      "startOutwardDirection": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "endOutwardDirection": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "startWideFaceNormal": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "endWideFaceNormal": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "assemblyPlacement": {
+        "rotationAboutZDegrees": 0,
+        "translationMm": {
+          "x": 0,
+          "y": -190,
+          "z": 0
+        }
+      },
+      "requestJson": "Busbar_01_Horizontal.json",
+      "part": "Busbar_01_Horizontal.SLDPRT",
+      "step": "Busbar_01_Horizontal.step",
+      "solidBodyCount": 1,
+      "expectedVolumeMm3": 40519.24732744239,
+      "actualVolumeMm3": 40519.2473274424,
+      "volumeErrorPercent": 1.6723567255024148E-14,
+      "maximumEndpointPositionErrorMm": 0,
+      "maximumEndpointDirectionErrorDegrees": 0
+    },
+    {
+      "scenario": "vertical",
+      "name": "Busbar_Vertical_Demo",
+      "classification": "Vertical",
+      "bendKinds": [
+        "Vertical"
+      ],
+      "bendCenterlineRadiiMm": [
+        10.5
+      ],
+      "pointsMm": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 180,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 180,
+          "y": 100,
+          "z": 0
+        }
+      ],
+      "startOutwardDirection": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "endOutwardDirection": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "startWideFaceNormal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "endWideFaceNormal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "assemblyPlacement": {
+        "rotationAboutZDegrees": 12,
+        "translationMm": {
+          "x": 330,
+          "y": -190,
+          "z": 0
+        }
+      },
+      "requestJson": "Busbar_02_Vertical.json",
+      "part": "Busbar_02_Vertical.SLDPRT",
+      "step": "Busbar_02_Vertical.step",
+      "solidBodyCount": 1,
+      "expectedVolumeMm3": 41324.004214701956,
+      "actualVolumeMm3": 41324.00421470198,
+      "volumeErrorPercent": 4.919366145759606E-14,
+      "maximumEndpointPositionErrorMm": 2.7755575615628914E-14,
+      "maximumEndpointDirectionErrorDegrees": 0
+    },
+    {
+      "scenario": "mixed",
+      "name": "Busbar_Mixed_Demo",
+      "classification": "Mixed",
+      "bendKinds": [
+        "Horizontal",
+        "Vertical"
+      ],
+      "bendCenterlineRadiiMm": [
+        23,
+        10.5
+      ],
+      "pointsMm": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 180,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 180,
+          "y": 100,
+          "z": 0
+        },
+        {
+          "x": 180,
+          "y": 100,
+          "z": 100
+        }
+      ],
+      "startOutwardDirection": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "endOutwardDirection": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "startWideFaceNormal": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "endWideFaceNormal": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "assemblyPlacement": {
+        "rotationAboutZDegrees": 0,
+        "translationMm": {
+          "x": 0,
+          "y": 180,
+          "z": 0
+        }
+      },
+      "requestJson": "Busbar_03_Mixed.json",
+      "part": "Busbar_03_Mixed.SLDPRT",
+      "step": "Busbar_03_Mixed.step",
+      "solidBodyCount": 1,
+      "expectedVolumeMm3": 54843.251542144346,
+      "actualVolumeMm3": 54827.36435151844,
+      "volumeErrorPercent": 0.028968360152206073,
+      "maximumEndpointPositionErrorMm": 3.3306690738754696E-13,
+      "maximumEndpointDirectionErrorDegrees": 0
+    },
+    {
+      "scenario": "obstacle",
+      "name": "Busbar_Obstacle_Demo",
+      "classification": "Vertical",
+      "bendKinds": [
+        "Vertical",
+        "Vertical",
+        "Vertical",
+        "Vertical"
+      ],
+      "bendCenterlineRadiiMm": [
+        10.5,
+        10.5,
+        10.5,
+        10.5
+      ],
+      "pointsMm": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 43,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 43,
+          "y": 0,
+          "z": 74.79309367425445
+        },
+        {
+          "x": 137,
+          "y": 0,
+          "z": 74.79309367425445
+        },
+        {
+          "x": 137,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 180,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "startOutwardDirection": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "endOutwardDirection": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "startWideFaceNormal": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "endWideFaceNormal": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "assemblyPlacement": {
+        "rotationAboutZDegrees": 0,
+        "translationMm": {
+          "x": 330,
+          "y": 180,
+          "z": 0
+        }
+      },
+      "requestJson": "Busbar_04_Obstacle_Detour.json",
+      "part": "Busbar_04_Obstacle_Detour.SLDPRT",
+      "step": "Busbar_04_Obstacle_Detour.step",
+      "solidBodyCount": 1,
+      "expectedVolumeMm3": 46733.944961084184,
+      "actualVolumeMm3": 46733.944961084206,
+      "volumeErrorPercent": 5.799864388659733E-14,
+      "maximumEndpointPositionErrorMm": 0,
+      "maximumEndpointDirectionErrorDegrees": 0
+    },
+    {
+      "scenario": "arbitrary",
+      "name": "Busbar_Arbitrary_Demo",
+      "classification": "Mixed",
+      "bendKinds": [
+        "Horizontal",
+        "Vertical"
+      ],
+      "bendCenterlineRadiiMm": [
+        23,
+        10.5
+      ],
+      "pointsMm": [
+        {
+          "x": 25,
+          "y": -40,
+          "z": 15
+        },
+        {
+          "x": 171.48358264288728,
+          "y": 44.57233587073175,
+          "z": -46.56362579862038
+        },
+        {
+          "x": 121.48358264288728,
+          "y": 131.17487624917567,
+          "z": -46.56362579862038
+        },
+        {
+          "x": 151.1033959154897,
+          "y": 148.2758834154591,
+          "z": 47.40563627997049
+        }
+      ],
+      "startOutwardDirection": {
+        "x": 0.8137976813493738,
+        "y": 0.4698463103929541,
+        "z": -0.3420201433256687
+      },
+      "endOutwardDirection": {
+        "x": -0.29619813272602386,
+        "y": -0.1710100716628343,
+        "z": -0.9396926207859083
+      },
+      "startWideFaceNormal": {
+        "x": 0.29619813272602386,
+        "y": 0.17101007166283433,
+        "z": 0.9396926207859084
+      },
+      "endWideFaceNormal": {
+        "x": 0.4999999999999997,
+        "y": -0.8660254037844389,
+        "z": 1.0216288184946439E-17
+      },
+      "assemblyPlacement": {
+        "rotationAboutZDegrees": 0,
+        "translationMm": {
+          "x": 660,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "requestJson": "Busbar_05_Arbitrary_Frame.json",
+      "part": "Busbar_05_Arbitrary_Frame.SLDPRT",
+      "step": "Busbar_05_Arbitrary_Frame.step",
+      "solidBodyCount": 1,
+      "expectedVolumeMm3": 54843.25154214437,
+      "actualVolumeMm3": 54826.96381894586,
+      "volumeErrorPercent": 0.02969868259177849,
+      "maximumEndpointPositionErrorMm": 5.594315114139762E-14,
+      "maximumEndpointDirectionErrorDegrees": 8.537736462515939E-07
+    }
+  ],
+  "obstacle": {
+    "name": "blocking-component",
+    "minimumMm": {
+      "x": 70,
+      "y": -30,
+      "z": -25
+    },
+    "maximumMm": {
+      "x": 100,
+      "y": 30,
+      "z": 25
+    },
+    "plannedClearanceMm": 10,
+    "conservativeSectionAllowanceMm": 15.20690632574555,
+    "routeScenario": "obstacle"
+  },
+  "interferenceValidation": {
+    "apiSequence": [
+      "IAssemblyDoc.ToolsCheckInterference()",
+      "IAssemblyDoc.InterferenceDetectionManager",
+      "IInterferenceDetectionMgr.GetInterferences()",
+      "IInterferenceDetectionMgr.GetInterferenceCount()",
+      "IInterferenceDetectionMgr.Done()"
+    ],
+    "collisionProbe": {
+      "label": "intentional_collision_probe",
+      "count": 2,
+      "details": [
+        {
+          "componentCount": 2,
+          "components": [
+            "Terminal_Component-7",
+            "Blocking_Component-1"
+          ],
+          "volumeMm3": 15000.000000000013
+        },
+        {
+          "componentCount": 2,
+          "components": [
+            "Busbar_04_Obstacle_Detour-1",
+            "Blocking_Component-1"
+          ],
+          "volumeMm3": 3749.999999999998
+        }
+      ]
+    },
+    "finalState": {
+      "label": "portable_reopen_final_state",
+      "count": 0,
+      "details": []
+    },
+    "pass": true
+  },
+  "acceptanceChecks": [
+    {
+      "id": "route-count",
+      "passed": true,
+      "evidence": "5 planned and generated routes"
+    },
+    {
+      "id": "horizontal-bend",
+      "passed": true,
+      "evidence": "Horizontal route is present"
+    },
+    {
+      "id": "vertical-bend",
+      "passed": true,
+      "evidence": "Vertical route is present"
+    },
+    {
+      "id": "mixed-bend",
+      "passed": true,
+      "evidence": "Mixed route is present"
+    },
+    {
+      "id": "obstacle-route",
+      "passed": true,
+      "evidence": "Obstacle route contains a real detour"
+    },
+    {
+      "id": "arbitrary-routing-frame",
+      "passed": true,
+      "evidence": "A route generated from a non-global-axis installation frame is present"
+    },
+    {
+      "id": "single-solid-bodies",
+      "passed": true,
+      "evidence": "Every busbar is one SolidWorks solid body"
+    },
+    {
+      "id": "volume-gate",
+      "passed": true,
+      "evidence": "Every busbar is below the 0.5% volume-error gate"
+    },
+    {
+      "id": "endpoint-face-geometry",
+      "passed": true,
+      "evidence": "Every swept endpoint face is within 0.01 mm and 0.01 degrees of its planned port"
+    },
+    {
+      "id": "component-transforms",
+      "passed": true,
+      "evidence": "At least one route is rotated and translated in the assembly"
+    },
+    {
+      "id": "interference-detector-probe",
+      "passed": true,
+      "evidence": "Intentional collision was detected before final placement"
+    },
+    {
+      "id": "final-zero-interference",
+      "passed": true,
+      "evidence": "SolidWorks final interference count is zero"
+    },
+    {
+      "id": "component-resolution",
+      "passed": true,
+      "evidence": "16 of 16 components resolved"
+    },
+    {
+      "id": "portable-reopen",
+      "passed": true,
+      "evidence": "Reopened package has no missing or outside references and zero interference"
+    }
+  ]
+}

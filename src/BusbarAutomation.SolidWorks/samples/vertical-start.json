@@ -1,0 +1,12 @@
+{
+  "name": "Busbar_Vertical_Start_Demo",
+  "widthMm": 30.0,
+  "thicknessMm": 5.0,
+  "centerlineRadiusMm": 20.0,
+  "pointsMm": [
+    { "x": 0.0, "y": 0.0, "z": 0.0 },
+    { "x": 0.0, "y": 0.0, "z": 100.0 },
+    { "x": 80.0, "y": 0.0, "z": 100.0 },
+    { "x": 80.0, "y": 70.0, "z": 100.0 }
+  ]
+}

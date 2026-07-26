@@ -1,43 +1,85 @@
-﻿# SolidWorks 三维铜排自动生成验证包
+# SolidWorks 三维铜排自动生成 V2
 
-![原始需求](01_Requirement/original_requirement.jpg)
+![原始题目](01_Requirement/original_requirement.jpg)
 
-> 当前 `main` 基线保存已验证的交付成果和可追溯证据。历史原型曾参考一个未声明许可证的公开仓库，因此其源码和二进制未进入本仓库；后续自动化程序将在本仓库内独立实现。
+本仓库给出一套可复现的 SolidWorks 2024 功能验证原型：输入两端元器件的局部连接点、引出方向、宽面法向和装配变换，路径规划核心自动生成满足直段、弯曲半径和净距约束的三维正交路线，SolidWorks 适配层再生成可编辑的矩形单实体铜排。
 
-本包用于验证：在满足端口标注约定的 SolidWorks 装配体中，系统能够读取两端连接点的位置、引出方向、接触面方向和组件装配变换，自动规划并生成三维铜排。
+![V2 最终等轴测成果](03_Evidence/V2/final_iso.png)
 
-本次 SolidWorks 实跑生成 3 条铜排，分别覆盖平弯、立弯和混合弯。主报告的交付门禁为 `PASS`，SolidWorks 实体干涉数为 `0`，3 个零件和 3 个展开 DXF 均已生成。
+图中左上为混合弯，中上为真实障碍绕行，左下为平弯，中下为立弯，右下为任意旋转安装坐标系中的混合弯。深灰色零件表示两端元器件，红色零件表示障碍，铜色实体为程序生成的铜排。
 
-![SolidWorks 最终等轴测成果](03_Evidence/final_iso.png)
+## 验收结论
 
-## 快速查看
+- SolidWorks 2024 SP5 实跑状态：`PASS`
+- 5 条路线：平弯、立弯、混合弯、障碍绕行、任意旋转安装各 1 条
+- 装配体：16/16 个组件解析成功
+- 铜排：每条均为 1 个 SolidWorks 实体
+- 工艺参数：30 x 5 mm，内弯 R8，最小直段 20 mm，障碍净距 10 mm
+- 平弯中心线半径：`8 + 30 / 2 = 23 mm`
+- 立弯中心线半径：`8 + 5 / 2 = 10.5 mm`
+- 最大实体体积误差：`0.029699%`，低于 `0.5%` 门限
+- 实测端面最大位置误差：`3.33e-13 mm`；最大方向误差：`8.54e-7 deg`
+- 故意碰撞探针：检出 2 处干涉，证明检查链路有效
+- 最终装配干涉：0
+- 异路径复开：完整模型包复制到随机临时目录后，缺失引用 0、包外引用 0、重建和保存成功
+- 自动验收：14/14 项通过
 
-1. 完整解压 ZIP，不要单独移动装配体或零件。
-2. 用 SolidWorks 2024 SP5 或可读取该版本文件的更新版本打开 [`02_Model/SolidWorks_Portable_Package/UniversalBusbarDemo_20260726_170423.SLDASM`](02_Model/SolidWorks_Portable_Package/UniversalBusbarDemo_20260726_170423.SLDASM)。
-3. 查看 [`00_Readme/RESULTS.md`](00_Readme/RESULTS.md) 的需求对照和逐条结果。
-4. 核对 [`03_Evidence/main_report.json`](03_Evidence/main_report.json) 中的 `deliveryAcceptance.status = PASS`、`solidWorksInterferenceCount = 0` 和空的 `generationErrors`。
-5. 查看 [`02_Model/flat_patterns/`](02_Model/flat_patterns/) 中 3 个 DXF，并结合弯曲表复核。
+机器可读原始结果见 [`03_Evidence/V2/acceptance_report.json`](03_Evidence/V2/acceptance_report.json)。
 
-## 内容分类
+## 交付索引
 
-| 目录 | 内容 |
+| 路径 | 用途 |
 |---|---|
-| `00_Readme/` | 使用说明、验收结果、对外解释和来源说明 |
+| `00_Readme/USAGE.md` | 打开成果、重新运行、接入自定义元器件 |
+| `00_Readme/RESULTS.md` | 原图要求逐条对照和实跑数据 |
+| `00_Readme/ARCHITECTURE.md` | 模块、算法、验收门禁和工程取舍 |
+| `00_Readme/EXPLANATION_TO_CLIENT.md` | 可直接对面试官说明的文字和问答 |
+| `00_Readme/SOURCE_NOTICE.md` | 独立实现、依赖和分发边界 |
 | `01_Requirement/` | 用户提供的原始问题图片 |
-| `02_Model/SolidWorks_Portable_Package/` | 装配体、演示夹具和 3 个铜排零件 |
-| `02_Model/flat_patterns/` | 3 个按弯曲表计算的展开 DXF |
-| `03_Evidence/` | 主报告、工艺报告、弯曲表、截图、运行日志和便携包清单 |
+| `02_Model/V2_Portable_Package/` | V2 装配体、零件、STEP、路线 JSON 和原始报告 |
+| `03_Evidence/V2/` | V2 等轴测 PNG 和验收报告副本 |
+| `src/BusbarAutomation.Core/` | 不依赖 SolidWorks 的路径规划核心 |
+| `src/BusbarAutomation.SelfTest/` | 12 个确定性回归测试 |
+| `src/BusbarAutomation.SolidWorks/` | SolidWorks COM 适配和完整演示生成器 |
+| `scripts/` | 一键构建、自测和 SolidWorks 实跑脚本 |
 
-## 验收口径
+仓库保留了 V1 模型和证据用于版本追溯；正式提交给面试方的 ZIP 只包含 V2，避免新旧结果混淆。
 
-最终结论以本次 live run 直接生成的 JSON 报告为准，不以截图或“文件保存成功”代替验收。门禁覆盖配对完整性、路线有效性、端点方向、端面法向、三种弯型、圆角单一扫掠、端部孔、展开文件、保存状态及 SolidWorks 实体干涉。
+## 三分钟查看
 
-## 功能范围与限制
+1. 完整解压交付 ZIP，不要单独移动模型文件。
+2. 使用 SolidWorks 2024 SP5 或更新版本打开 `02_Model/V2_Portable_Package/Busbar_Automation_V2.SLDASM`。
+3. 阅读 `00_Readme/RESULTS.md`，按原图要求逐条核对。
+4. 打开 `03_Evidence/V2/acceptance_report.json`，确认 `status` 为 `PASS`、14 项检查均通过、最终干涉为 0。
 
-- “任意两个元器件”指不依赖固定零件名称或固定坐标，但元器件必须按约定预置连接参考点；并非从任意未标注几何体中自动识别电气端子。
-- 当前版本采用 X/Y/Z 轴向正交引出和正交路径，不支持任意斜向端口。
-- 本次 live 演示没有额外的非端点障碍物，主报告中 `obstacleCount = 0`；它验证了组件装配变换、端点关系和最终零实体干涉，但不应表述为已覆盖所有复杂柜内避障场景。
-- 铜排零件是带真实圆角的矩形实体扫掠，不是 SolidWorks 原生钣金件。
-- DXF 是依据 R8、K 因子和弯曲表计算得到的展开条带，不是 SolidWorks 原生 `Flat-Pattern` 导出。
-- 30x5 mm、R8、K=0.47、孔径和展开数据属于本次演示参数。投产前必须由制造方结合铜材牌号、模具、回弹、折弯顺序和公差复核。
-- SolidWorks 文件通常不向旧版本兼容；SolidWorks 2023 及更早版本不能直接打开本包原生模型。
+## 重新运行
+
+环境要求：Windows、.NET 9 SDK、合法安装且已启动的 SolidWorks 2024。
+
+```powershell
+.\scripts\build-and-test.ps1
+.\scripts\run-solidworks-demo.ps1 -OutputDirectory work\my_run
+```
+
+针对自己的元器件，编辑 `src/BusbarAutomation.SolidWorks/samples/planning-request.json`，再执行：
+
+```powershell
+$exe = '.\src\BusbarAutomation.SolidWorks\bin\Release\net9.0-windows\BusbarAutomation.SolidWorks.exe'
+
+& $exe plan `
+  --input .\src\BusbarAutomation.SolidWorks\samples\planning-request.json `
+  --output .\work\planned-route.json `
+  --overwrite
+
+& $exe create `
+  --input .\work\planned-route.json `
+  --output .\work\Planned_Busbar.SLDPRT `
+  --step .\work\Planned_Busbar.step `
+  --overwrite
+```
+
+完整字段和故障处理见 [`00_Readme/USAGE.md`](00_Readme/USAGE.md)。
+
+## 准确边界
+
+“任意两个元器件”指不依赖固定零件名称和固定世界坐标，但调用方必须提供端口定义；当前版本不会从完全未标注的几何体中猜测电气端子。路线可随元器件公共安装坐标系任意旋转，但各段仍为该坐标系内的 90 度正交方向，两端端口必须属于同一正交路由体系。障碍使用 AABB 的保守变换近似。SolidWorks 已实测端面位置和路线切向，但末端宽面在端面内的旋转姿态未独立测量。生成结果是带真实圆弧的矩形实体扫掠，不是原生钣金 `Flat-Pattern`；用于量产前仍需结合铜材、模具、回弹、折弯顺序和公差复核。

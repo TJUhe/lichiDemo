@@ -1,0 +1,49 @@
+{
+  "name": "Busbar_From_Assembly_Transforms",
+  "startPort": {
+    "name": "SourceComponent.OUT",
+    "localPositionMm": { "x": 0, "y": 0, "z": 0 },
+    "localOutwardDirection": { "x": 1, "y": 0, "z": 0 },
+    "localWideFaceNormal": { "x": 0, "y": 0, "z": 1 },
+    "assemblyTransform": {
+      "rowMajor": [
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0,
+        0, 0, 0, 1
+      ]
+    }
+  },
+  "endPort": {
+    "name": "TargetComponent.IN",
+    "localPositionMm": { "x": 0, "y": 0, "z": 0 },
+    "localOutwardDirection": { "x": 1, "y": 0, "z": 0 },
+    "localWideFaceNormal": { "x": 0, "y": 0, "z": 1 },
+    "assemblyTransform": {
+      "rowMajor": [
+        0, -1, 0, 180,
+        0, 0, 1, 100,
+        -1, 0, 0, 100,
+        0, 0, 0, 1
+      ]
+    }
+  },
+  "section": {
+    "widthMm": 30,
+    "thicknessMm": 5
+  },
+  "rules": {
+    "minimumStraightLengthMm": 20,
+    "innerBendRadiusMm": 8,
+    "obstacleClearanceMm": 10,
+    "gridMarginMm": 10,
+    "maximumBends": 8,
+    "maximumGridNodes": 250000,
+    "maximumSearchStates": 1000000
+  },
+  "obstacles": [],
+  "routingEnvelope": {
+    "minimumMm": { "x": -50, "y": -50, "z": -50 },
+    "maximumMm": { "x": 250, "y": 180, "z": 180 }
+  }
+}

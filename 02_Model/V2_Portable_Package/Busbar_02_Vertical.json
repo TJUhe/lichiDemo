@@ -1,0 +1,35 @@
+{
+  "bendCenterlineRadiiMm": [
+    10.5
+  ],
+  "bendKinds": [
+    "Vertical"
+  ],
+  "innerBendRadiusMm": 8,
+  "name": "Busbar_Vertical_Demo",
+  "pointsMm": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "x": 180,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "x": 180,
+      "y": 100,
+      "z": 0
+    }
+  ],
+  "routeClassification": "Vertical",
+  "startWideFaceNormal": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+  },
+  "thicknessMm": 5,
+  "widthMm": 30
+}

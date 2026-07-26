@@ -1,57 +1,144 @@
-﻿# 使用说明
+# 使用说明
 
-## 一、查看最终成果
+## 一、直接查看最终成果
 
-1. 将 ZIP 完整解压到较短的本地路径，例如 `D:\BusbarDelivery`。
-2. 使用 SolidWorks 2024 SP5 或可读取该版本文件的更新版本，保持目录结构不变，打开 `02_Model/SolidWorks_Portable_Package/UniversalBusbarDemo_20260726_170423.SLDASM`。SolidWorks 2023 及更早版本不能直接打开本包原生模型。
-3. 在 SolidWorks 中切换到等轴测并执行“缩放到适合”，查看 3 条铜排和两端夹具的安装关系。
-4. 展开装配树，确认以下 3 个铜排零件均已解析：
-   - `UBB_A_planar_5x30_20260726_170452.SLDPRT`
-   - `UBB_B_vertical_5x30_20260726_170502.SLDPRT`
-   - `UBB_C_mixed_5x30_20260726_170512.SLDPRT`
+1. 将交付 ZIP 完整解压到较短的本地路径，例如 `D:\BusbarAutomationV2`。
+2. 保持 `02_Model/V2_Portable_Package/` 内文件的相对位置不变。
+3. 使用 SolidWorks 2024 SP5 或更新版本打开 `02_Model/V2_Portable_Package/Busbar_Automation_V2.SLDASM`。
+4. 执行“重建”和“缩放到适合”，切换到等轴测视图。
+5. 装配树应解析 16 个组件实例：5 个铜排、10 个端子实例和 1 个障碍实例。
 
-若打开时出现缺失引用，不应继续把该副本作为“便携包验证通过”的证据。先确认 ZIP 是否完整解压，并在 `02_Model/SolidWorks_Portable_Package/` 内查找引用文件。
+无需运行代码也可以查看模型。没有 SolidWorks 时，可用任意 STEP 查看器打开同目录下 5 个 `.step` 文件，但 STEP 不包含完整装配关系和验收报告。
 
-## 二、核对验收证据
+## 二、文件怎么读
 
-打开 `03_Evidence/main_report.json`，确认：
+| 文件 | 内容 |
+|---|---|
+| `Busbar_Automation_V2.SLDASM` | 推荐首先打开的完整装配体 |
+| `Busbar_01_Horizontal.SLDPRT` | 平弯铜排 |
+| `Busbar_02_Vertical.SLDPRT` | 立弯铜排，装配中带 12 度旋转和位移 |
+| `Busbar_03_Mixed.SLDPRT` | 平弯与立弯组合的混合弯铜排 |
+| `Busbar_04_Obstacle_Detour.SLDPRT` | 绕过真实红色障碍组件的铜排 |
+| `Busbar_05_Arbitrary_Frame.SLDPRT` | 在非全局轴向公共安装坐标系中生成的混合弯铜排 |
+| `Terminal_Component.SLDPRT` | 两端元器件的演示替身，装配中复用 10 次 |
+| `Blocking_Component.SLDPRT` | 障碍组件 |
+| `Busbar_*.json` | 实际生成各零件所用的中心线路线和截面参数 |
+| `Busbar_*.step` | 便于跨 CAD 软件查看的中性格式 |
+| `acceptance_report.json` | SolidWorks 实跑自动生成的机器可读验收记录 |
 
-- `deliveryAcceptance.status` 为 `PASS`
-- 15 项 `checks` 的 `passed` 均为 `true`
-- `requestedRouteCount` 和 `generatedPartCount` 均为 `3`
-- `solidWorksInterferenceCount` 为 `0`
-- `solidWorksInterferenceDetailsComplete` 为 `true`
-- `generationErrors` 为空
-- 3 条路线分别为 `Horizontal`、`Vertical`、`Mixed`
-- 每条路线的 `endpointDirectionsSatisfied` 和 `endpointNormalsSatisfied` 均为 `true`
+截图和报告副本位于 `03_Evidence/V2/`。原始题图位于 `01_Requirement/original_requirement.jpg`。
 
-工艺数据见 `03_Evidence/busbar_process_report.json` 和 `03_Evidence/busbar_bend_table.csv`。最终等轴测图见 `03_Evidence/final_iso.png`。
+## 三、核对验收证据
 
-## 三、查看展开 DXF
+打开 `03_Evidence/V2/acceptance_report.json`，检查：
 
-`02_Model/flat_patterns/` 中包含：
+- `status` 为 `PASS`
+- `acceptanceChecks` 共 14 项且 `passed` 均为 `true`
+- `outputs.resolvedComponentCount` 为 `16`
+- `outputs.portableReopen.relocatedPackageAudit` 为 `true`
+- `outputs.portableReopen.missingReferenceCount` 为 `0`
+- `outputs.portableReopen.outsidePackageReferenceCount` 为 `0`
+- `outputs.portableReopen.interferenceCount` 为 `0`
+- 5 条 `routes` 均为 `solidBodyCount = 1`
+- 所有 `volumeErrorPercent` 小于 `0.5`
+- 所有 `maximumEndpointPositionErrorMm` 不大于 `0.01`
+- 所有 `maximumEndpointDirectionErrorDegrees` 不大于 `0.01`
+- `interferenceValidation.collisionProbe.count` 大于 `0`
+- `interferenceValidation.finalState.count` 为 `0`
 
-- `UBB_A_planar_5x30_20260726_170452_developed.dxf`
-- `UBB_B_vertical_5x30_20260726_170502_developed.dxf`
-- `UBB_C_mixed_5x30_20260726_170512_developed.dxf`
+异路径复开记录中的 `openWarningCode = 32` 对应 SolidWorks 的 `swFileLoadWarning_NeedsRegen`。自动化已经把完整模型包复制到随机临时目录，在新路径复开后执行解析、强制重建和保存，并再次确认无缺失引用、包外引用和实体干涉，所以它不是“文件打不开”或“引用丢失”。
 
-DXF 中的外轮廓为计算展开条带，弯线图层区分平弯和立弯。它们不是 SolidWorks 原生钣金 `Flat-Pattern`，不得在未复核材料、模具、回弹和折弯顺序的情况下直接下料投产。
+## 四、从源码重新验证
 
-## 四、其他装配体的端口约定
+前提：Windows、.NET 9 SDK、SolidWorks 2024 x64。Interop 引用从本机 SolidWorks 安装目录读取，不随仓库分发。
 
-如需将同一流程应用到其他装配体，元器件需预置 SolidWorks 参考点：
+先运行离线构建和核心回归测试：
 
-- 输出端命名为 `<网络>_OUT`，例如 `A_OUT`
-- 输入端命名为 `<网络>_IN`，例如 `A_IN`
-- 可在参考点特征属性中设置 `BUSBAR_DIRECTION=x,y,z`
-- 未设置方向属性时，`OUT` 默认使用零件本地 `0,-1,0`，`IN` 默认使用本地 `0,1,0`
-- 当前版本要求引出方向与装配坐标轴平行
-
-自动配对按相同网络名连接 `OUT` 和 `IN`。也可使用显式配对文件：
-
-```text
-# 铜排名|起点端口ID|终点端口ID
-UBB_Custom|Source-1.A_OUT|Target-1.A_IN
+```powershell
+.\scripts\build-and-test.ps1
 ```
 
-对现有 `.SLDASM` 执行自动生成会修改并保存装配体，必须先制作副本或备份。对外验收包的主要用途是查看成果和证据；重新运行自动化还需要另行提供、且已确认分发授权的程序或源码，以及合法安装的 SolidWorks 环境。
+预期结果包含：
+
+```text
+PASS  Horizontal bend classification
+PASS  Vertical bend classification
+PASS  Mixed bend classification
+PASS  Inflated AABB obstacle detour
+PASS  Rotated and translated assembly transform
+PASS  Arbitrarily rotated common routing frame
+PASS  Insufficient routing space failure
+PASS  Short straight route bypasses fixed leads
+PASS  Rounded arc obstacle collision
+PASS  Self-overlapping rounded path rejection
+PASS  Rounded centerline length
+PASS  Search state limit
+Result: 12/12 passed
+```
+
+然后启动 SolidWorks，运行完整装配演示：
+
+```powershell
+.\scripts\run-solidworks-demo.ps1 `
+  -OutputDirectory work\final_v2 `
+  -Overwrite `
+  -DiscardOpenTargetChanges
+```
+
+程序会连接当前运行中的 SolidWorks，生成 5 条铜排和装配体，执行碰撞探针、最终干涉检查和迁移新路径复开审计，并把最终装配留在 SolidWorks 中。
+
+## 五、用于自己的两个元器件
+
+复制并编辑 `src/BusbarAutomation.SolidWorks/samples/planning-request.json`。主要字段如下：
+
+| 字段 | 含义 | 单位 |
+|---|---|---|
+| `startPort/endPort.localPositionMm` | 连接点在组件局部坐标系中的位置 | mm |
+| `localOutwardDirection` | 铜排离开端口的方向 | 单位向量 |
+| `localWideFaceNormal` | 端口处铜排宽面的法向 | 单位向量 |
+| `assemblyTransform.rowMajor` | 组件局部坐标到装配坐标的刚性 4 x 4 变换 | 平移为 mm |
+| `section.widthMm/thicknessMm` | 铜排截面 | mm |
+| `rules.minimumStraightLengthMm` | 弯曲前后所需最小直段 | mm |
+| `rules.innerBendRadiusMm` | 工艺内弯半径 | mm |
+| `rules.obstacleClearanceMm` | 铜排实体到障碍的目标净距 | mm |
+| `rules.maximumGridNodes/maximumSearchStates` | 网格和搜索状态资源上限 | 个数 |
+| `obstacles` | 装配坐标中的障碍 AABB 列表 | mm |
+| `routingEnvelope` | 可选的允许布线路由包络 | mm |
+
+端口方向必须与自身宽面法向垂直。规划器会从起始端口建立公共正交路由坐标系，所以该坐标系可以相对装配体 X/Y/Z 任意旋转；终点端口方向和法向仍需与该公共坐标系的某个轴平行。变换必须是无缩放、无剪切的刚性变换。完整任意旋转示例见 `src/BusbarAutomation.SolidWorks/samples/planning-request-arbitrary-frame.json`。
+
+规划、离线校验和建模命令：
+
+```powershell
+$exe = '.\src\BusbarAutomation.SolidWorks\bin\Release\net9.0-windows\BusbarAutomation.SolidWorks.exe'
+
+& $exe plan `
+  --input .\src\BusbarAutomation.SolidWorks\samples\planning-request.json `
+  --output .\work\planned-route.json `
+  --overwrite
+
+& $exe validate --input .\work\planned-route.json
+
+& $exe create `
+  --input .\work\planned-route.json `
+  --output .\work\Planned_Busbar.SLDPRT `
+  --step .\work\Planned_Busbar.step `
+  --preview .\work\Planned_Busbar.bmp `
+  --overwrite
+```
+
+`plan` 和 `validate` 不需要启动 SolidWorks；`create`、`probe`、`create-demo-assembly` 和 `documents` 需要 SolidWorks 正在运行。
+
+重复覆盖完整演示时，程序默认拒绝关闭有未保存修改的同名目标文档。只有在确认这些修改可以丢弃时，才同时使用 `--overwrite --discard-open-target-changes`，或在脚本中使用 `-Overwrite -DiscardOpenTargetChanges`。
+
+## 六、常见问题
+
+**提示文件需要重建**：执行强制重建后保存。交付报告已验证该流程成功。
+
+**提示缺失引用**：确认整个 ZIP 已完整解压，且没有只移动 `.SLDASM`。所有引用应位于同一个 `V2_Portable_Package` 目录。
+
+**构建找不到 Interop DLL**：确认安装的是 SolidWorks 2024 x64；非标准安装路径可按 `src/BusbarAutomation.SolidWorks/README.md` 传入 `SolidWorksInstallDir`。
+
+**规划返回 `InsufficientRoutingSpace`**：扩大 `routingEnvelope`、移动障碍或元器件，或调整经制造方确认的最小直段、半径和净距。程序会显式失败，不会强行生成穿透或不可弯曲路线。
+
+**能否直接下料**：不能仅凭本原型直接投产。它生成可编辑的实体和 STEP，不提供原生钣金展开；展开补偿、孔、端部造型、公差和折弯顺序应由实际制造工艺补齐。
